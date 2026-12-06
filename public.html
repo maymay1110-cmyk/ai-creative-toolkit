@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>AI 智慧創作工具箱 v1.4.4</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:auto;max-width:900px;padding:16px;background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6}
+h1{font-size:27px;color:#58a6ff}
+h2{font-size:20px}
+h3{font-size:17px}
+section{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;margin:16px 0}
+label{display:block;margin-top:14px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #484f58;border-radius:8px;background:#0d1117;color:#fff;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+button,.link{display:inline-block;background:#238636;color:white;border:0;border-radius:9px;padding:11px 14px;margin:5px 3px 5px 0;font-size:15px;cursor:pointer;text-decoration:none}
+.blue{background:#1f6feb}
+.purple{background:#8957e5}
+.gray{background:#30363d}
+.red{background:#b62324}
+small,.muted{color:#aab5c1}
+a{color:#58a6ff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}
+#output{min-height:330px}
+#status,#resultStatus{color:#58a6ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.photo{border:1px solid #484f58;border-radius:10px;padding:10px;overflow:hidden}
+.photo img{width:100%;height:160px;object-fit:contain;background:#0d1117;border-radius:8px}
+.record{padding:12px 0;border-bottom:1px solid #30363d}
+.notice{border-left:3px solid #58a6ff;padding:10px 12px;background:#0d1117}
+details{margin:12px 0}
+summary{cursor:pointer;color:#58a6ff}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:8px 10px;border:1px solid #30363d;border-radius:8px;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AI 智慧創作工具箱</h1>
+<p>v1.4.4｜大眾公開版</p>
+<p>免費使用・免註冊・不限指令生成次數</p>
+<p id="status">系統初始化中</p>
+<nav>
+<a href="#studio">開始創作</a>
+<a href="#library">參考圖庫</a>
+<a href="#result">製作指令</a>
+<a href="#platforms">AI 平台</a>
+<a href="#records">創作紀錄</a>
+</nav>
+</header>
+
+<section>
+<h2>新手操作教學</h2>
+<details open>
+<summary>如何使用創作工具箱？</summary>
+<ol>
+<li>選擇創作中心。</li>
+<li>填寫主題與創作設定。</li>
+<li>需要時加入自己的參考照片。</li>
+<li>產生完整指令並執行三階段檢查。</li>
+<li>複製指令，前往外部 AI 平台。</li>
+<li>在外部平台貼上指令及上傳對應照片。</li>
+</ol>
+</details>
+<p class="notice">本工具提供創作指令、設定管理及規則檢查，不直接生成圖片、影片或歌曲。外部 AI 平台可能另外收費。</p>
+</section>
+
+<section id="profile">
+<h2>01｜個人專屬設定</h2>
+<label>專屬人物名稱</label>
+<input id="personName" placeholder="例如：我的專屬模特">
+<label>人物外貌與身材規範</label>
+<textarea id="personRules" placeholder="描述需要保留的五官、臉型、膚色及身材特徵"></textarea>
+<label>專屬寵物名稱</label>
+<input id="petName" placeholder="輸入寵物名稱">
+<label>寵物外貌規範</label>
+<textarea id="petRules" placeholder="描述毛色、體型、眼睛及其他特徵"></textarea>
+<label>個人創作偏好</label>
+<textarea id="preferences" placeholder="例如：每次重新設計髮型與服裝、避免過度磨皮"></textarea>
+<label>預設輸出比例</label>
+<select id="defaultRatio">
+<option value="9:16">9:16 直式</option>
+<option value="16:9">16:9 橫式</option>
+<option value="1:1">1:1 正方形</option>
+<option value="4:5">4:5 社群貼文</option>
+<option value="3:2">3:2 攝影比例</option>
+</select>
+<label>社群文案語言</label>
+<select id="language">
+<option>繁體中文</option>
+<option>簡體中文</option>
+<option>英文</option>
+</select>
+<label>固定社群標籤（選填）</label>
+<input id="fixedTag" placeholder="#你的專屬標籤">
+<button id="saveProfile">儲存個人設定</button>
+<small>個人設定只儲存在目前瀏覽器。</small>
+</section>
+
+<section id="library">
+<h2>02｜個人專屬參考圖庫</h2>
+<p class="notice">照片只儲存在目前瀏覽器的本機資料庫，不會由本工具上傳至 GitHub 或外部 AI 平台。請勿加入未獲授權的私人照片。</p>
+<label>參考照片名稱</label>
+<input id="photoName" placeholder="例如：我的正面五官">
+<label>參考照片類型</label>
+<select id="photoCategory">
+<option>專屬人物臉孔</option>
+<option>多角度五官參考</option>
+<option>身材比例參考</option>
+<option>專屬寵物</option>
+<option>服裝造型參考</option>
+<option>姿勢動作參考</option>
+<option>場景環境參考</option>
+<option>商品參考</option>
+<option>其他參考</option>
+</select>
+<label>選擇照片</label>
+<input type="file" id="photoFile" accept="image/*">
+<button class="purple" id="addPhoto">加入專屬圖庫</button>
+<p id="photoStatus" class="muted"></p>
+<div id="photoGrid" class="grid"></div>
+<small>單張照片上限10MB。清除瀏覽器資料可能造成照片遺失，請定期備份。</small>
+</section>
+
+<section id="studio">
+<h2>03｜五大創作中心</h2>
+<select id="type">
+<option value="image">AI 圖片製作</option>
+<option value="video">AI 影片製作</option>
+<option value="music">AI 音樂創作</option>
+<option value="social">社群內容創作</option>
+<option value="business">商業廣告設計</option>
+</select>
+
+<div id="fields"></div>
+
+<div id="visualTools">
+<h3>專屬角色規範</h3>
+<button class="purple" id="applyPerson">套用專屬人物</button>
+<button class="purple" id="applyPet">套用專屬寵物</button>
+<button class="purple" id="applyLock">完整造型鎖定</button>
+<h3>本次使用的參考照片</h3>
+<div id="referenceList"></div>
+<h3>外部專業姿勢圖庫</h3>
+<a href="https://github.com/anhao/ai-pose-gallery-zh" target="_blank" rel="noopener noreferrer">開啟 AI 人物姿勢參考圖庫</a>
+</div>
+
+<p>
+<button id="generate">產生完整指令</button>
+<button class="blue" id="check">三階段檢查</button>
+<button class="red" id="reset">清空目前草稿</button>
+</p>
+</section>
+
+<section id="result">
+<h2>04｜完整創作指令</h2>
+<p id="resultStatus"></p>
+<textarea id="output" readonly></textarea>
+<button id="copy">複製完整指令</button>
+<button class="blue" id="saveHistory">儲存創作紀錄</button>
+<pre id="report"></pre>
+<small>三階段檢查屬於本機欄位與規則檢查，不等同真正的 AI 語意審查或成品品質驗證。</small>
+</section>
+
+<section id="platforms">
+<h2>05｜前往 AI 成品製作平台</h2>
+<p>先複製完整指令，再前往適合的 AI 平台貼上指令及參考照片。</p>
+<div id="platformLinks"></div>
+<small>外部平台的功能、免費額度、地區限制及收費規則依各平台公告為準。本工具與下列平台沒有官方合作關係。</small>
+</section>
+
+<section id="records">
+<h2>06｜自訂創作模板</h2>
+<input id="templateName" placeholder="輸入模板名稱">
+<button class="purple" id="saveTemplate">儲存模板</button>
+<div id="templates"></div>
+</section>
+
+<section>
+<h2>07｜創作歷史紀錄</h2>
+<div id="history"></div>
+</section>
+
+<section>
+<h2>08｜完整資料備份</h2>
+<button class="gray" id="backup">匯出設定及照片備份</button>
+<label>還原備份</label>
+<input type="file" id="restore" accept=".json,application/json">
+<p id="backupStatus"></p>
+<small>備份可能包含私人照片及創作資料，請妥善保管，不要公開分享備份檔。</small>
+</section>
+
+<footer>
+<p>AI 智慧創作工具箱 v1.4.4</p>
+<p>免費開源創作輔助工具</p>
+<a href="https://github.com/maymay1110-cmyk/ai-creative-toolkit" target="_blank" rel="noopener noreferrer">GitHub 開源專案・問題回報</a>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+const el=id=>document.getElementById(id);
+const KEY="aiCreativeToolkit_public_v144";
+const DBNAME="aiCreativeToolkit_public_photos";
+const VERSION="1.4.4";
+const MAXPHOTO=10*1024*1024;
+
+const names={
+image:"AI 圖片製作",
+video:"AI 影片製作",
+music:"AI 音樂創作",
+social:"社群內容創作",
+business:"商業廣告設計"
+};
+
+const profileKeys=[
+"personName","personRules","petName","petRules",
+"preferences","defaultRatio","language","fixedTag"
+];
+
+const common=[
+["subject","創作主題"],
+["reference","其他參考素材"],
+["style","創作風格"]
+];
+
+const visual=[
+["hair","髮型設計"],
+["outfit","服裝設計"],
+["accessories","飾品設計"],
+["pose","姿勢與動作"],
+["scene","場景設定"],
+["lighting","專業燈光"],
+["camera","鏡頭與構圖"],
+["ratio","輸出比例"]
+];
+
+const video=[
+["seconds","影片秒數"],
+["shots","分鏡數量"],
+["motion","專業運鏡"],
+["dialogue","台詞"],
+["audio","聲音與背景音樂"],
+["cuts","剪輯與轉場"]
+];
+
+const music=[
+["genre","音樂曲風"],
+["voice","演唱方式"],
+["mood","歌曲情緒"],
+["tempo","節奏及 BPM"],
+["lyrics","完整歌詞"],
+["hook","洗腦記憶點"],
+["structure","歌曲結構"],
+["melody","旋律方向"],
+["instruments","樂器配置"],
+["arrangement","編曲設計"],
+["duration","歌曲長度"],
+["extra","專業補充指令"]
+];
+
+const social=[
+["audience","目標受眾"],
+["facts","事實及來源"],
+["headline","吸睛標題"],
+["body","內文方向"],
+["tags","社群標籤"]
+];
+
+const business=[
+["brand","品牌名稱"],
+["product","商品或服務"],
+["benefits","商品特色與優勢"],
+["offer","優惠活動"],
+["cta","行動呼籲"],
+["contact","聯絡資訊"]
+];
+
+const presets={
+ratio:["9:16","16:9","1:1","4:5","3:2"],
+style:[
+"國際精品時尚攝影",
+"電影級寫實風格",
+"自然紀實攝影",
+"日系清新風格",
+"韓系時尚風格",
+"現代極簡設計",
+"高級商業廣告",
+"復古電影風格",
+"3D動畫風格"
+],
+hair:[
+"高馬尾","法式編髮","低髮髻",
+"復古波浪捲髮","俐落短髮",
+"半扎公主頭","側邊編髮",
+"濕髮造型","自然蓬鬆直髮"
+],
+outfit:[
+"國際精品時尚","高級訂製晚禮服",
+"街頭休閒","法式優雅",
+"精緻運動風","現代簡約","復古時尚"
+],
+accessories:[
+"珍珠耳環及細鍊",
+"銀色幾何耳飾",
+"精緻水晶耳飾",
+"金色極簡飾品",
+"不配戴飾品"
+],
+pose:[
+"自然行走，視線離開鏡頭",
+"自然倚靠，雙手放鬆",
+"輕微轉肩回眸",
+"自然坐姿",
+"側身凝視遠方",
+"面對鏡頭自然微笑"
+],
+lighting:[
+"Cool-toned dreamy high-key lighting, clean whites, subtle blue highlights, no yellow tint.",
+"Soft directional window light, natural shadows, neutral white balance.",
+"Warm cinematic soft key light, natural skin texture.",
+"Soft studio lighting, controlled shadows.",
+"Natural golden-hour sunlight, soft rim lighting.",
+"Cool cinematic night lighting."
+],
+camera:[
+"Cinematic paparazzi street-fashion framing, blurred foreground obstructions, candid gaze.",
+"85mm portrait lens, shallow depth of field.",
+"35mm environmental portrait.",
+"50mm natural perspective.",
+"Extreme close-up with realistic details.",
+"Wide-angle environmental composition."
+],
+motion:[
+"OTS, low-angle, high-angle, profile, macro ECU, whip-pan, crash zoom, fast orbit.",
+"Slow cinematic dolly-in.",
+"Smooth tracking shot.",
+"Natural handheld documentary movement.",
+"Slow orbit around subject."
+],
+audio:[
+"No background music. Natural environmental ambience only.",
+"Natural environmental ambience and dialogue.",
+"Background music as explicitly specified."
+],
+cuts:[
+"Hard cuts only. No transitions.",
+"Continuous single shot.",
+"Natural cinematic editing."
+],
+genre:[
+"流行音樂","抒情歌曲","電子舞曲",
+"Melodic Techno","Progressive House",
+"Trance","R&B","Hip Hop","搖滾"
+],
+voice:[
+"女生獨唱","男生獨唱","男女對唱",
+"空靈女聲","多人合唱","純音樂"
+],
+mood:[
+"感人","浪漫","歡樂","悲傷",
+"熱血","夢幻","神秘","史詩感"
+]
+};
+
+const platforms={
+image:[
+["ChatGPT","https://chatgpt.com/"],
+["Gemini","https://gemini.google.com/"],
+["即夢 AI","https://jimeng.jianying.com/"],
+["Midjourney","https://www.midjourney.com/"]
+],
+video:[
+["可靈 AI","https://klingai.com/"],
+["即夢 AI","https://jimeng.jianying.com/"],
+["Runway","https://runwayml.com/"],
+["Luma AI","https://lumalabs.ai/"]
+],
+music:[
+["Suno","https://suno.com/"],
+["Udio","https://www.udio.com/"]
+],
+social:[
+["ChatGPT","https://chatgpt.com/"],
+["Claude","https://claude.ai/"],
+["Gemini","https://gemini.google.com/"]
+],
+business:[
+["ChatGPT","https://chatgpt.com/"],
+["Canva","https://www.canva.com/"],
+["Gemini","https://gemini.google.com/"]
+]
+};
+
+const defaults={
+personName:"",
+personRules:"",
+petName:"",
+petRules:"",
+preferences:"",
+defaultRatio:"9:16",
+language:"繁體中文",
+fixedTag:""
+};
+
+function object(v){
+return v!==null&&typeof v==="object"&&!Array.isArray(v);
+}
+
+function knownType(v){
+return Object.prototype.hasOwnProperty.call(names,v);
+}
+
+function clean(v){
+return String(v==null?"":v).trim();
+}
+
+function clone(v){
+return JSON.parse(JSON.stringify(v));
+}
+
+function fresh(){
+return {
+version:VERSION,
+type:"image",
+profile:clone(defaults),
+drafts:{},
+results:{},
+history:[],
+templates:[]
+};
+}
+
+let state=fresh();
+let photos=[];
+let db=null;
+let photoURLs=[];
+
+function normalize(data){
+if(!object(data)||!object(data.drafts)||
+!Array.isArray(data.history)||
+!Array.isArray(data.templates))return null;
+
+const next=fresh();
+next.type=knownType(data.type)?data.type:"image";
+
+if(object(data.profile)){
+profileKeys.forEach(k=>{
+if(typeof data.profile[k]==="string"){
+next.profile[k]=data.profile[k];
+}
+});
+}
+
+Object.keys(names).forEach(k=>{
+if(object(data.drafts[k])){
+next.drafts[k]=clone(data.drafts[k]);
+}
+if(object(data.results)&&object(data.results[k])){
+next.results[k]=clone(data.results[k]);
+}
+});
+
+["history","templates"].forEach(group=>{
+next[group]=data[group].filter(r=>
+object(r)&&knownType(r.type)&&object(r.draft)
+).map(r=>({
+name:clean(r.name)||"未命名",
+type:r.type,
+draft:clone(r.draft),
+prompt:clean(r.prompt),
+report:clean(r.report),
+date:clean(r.date)
+}));
+});
+
+return next;
+}
+
+function save(){
+try{
+localStorage.setItem(KEY,JSON.stringify(state));
+el("status").textContent="● 系統正常｜資料已儲存";
+return true;
+}catch(e){
+el("status").textContent="本機儲存失敗，請檢查儲存空間並備份資料";
+return false;
+}
+}
+
+function load(){
+try{
+const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+const data=normalize(raw);
+if(data)state=data;
+}catch(e){
+el("status").textContent="舊資料讀取失敗";
+}
+}
+
+function draft(){
+if(!object(state.drafts[state.type])){
+state.drafts[state.type]={
+ratio:state.profile.defaultRatio||"9:16",
+references:[]
+};
+}
+const d=state.drafts[state.type];
+if(!Array.isArray(d.references))d.references=[];
+return d;
+}
+
+function fields(){
+let list=common.slice();
+if(state.type==="image")list=list.concat(visual);
+if(state.type==="video")list=list.concat(visual,video);
+if(state.type==="music")list=list.concat(music);
+if(state.type==="social")list=list.concat(social,visual);
+if(state.type==="business")list=list.concat(business,social,visual);
+list.push(["rules","特殊要求及禁止事項"]);
+return list;
+}
+
+function openDB(){
+return new Promise((resolve,reject)=>{
+if(!window.indexedDB){
+reject(new Error("瀏覽器不支援照片資料庫"));
+return;
+}
+const request=indexedDB.open(DBNAME,1);
+request.onupgradeneeded=function(){
+const database=request.result;
+if(!database.objectStoreNames.contains("photos")){
+database.createObjectStore("photos",{keyPath:"id"});
+}
+};
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
+
+function dbAction(mode,action){
+return new Promise((resolve,reject)=>{
+if(!db){
+reject(new Error("照片資料庫尚未開啟"));
+return;
+}
+const tx=db.transaction("photos",mode);
+let request;
+try{
+request=action(tx.objectStore("photos"));
+}catch(e){
+reject(e);
+return;
+}
+tx.oncomplete=()=>resolve(request?request.result:undefined);
+tx.onerror=()=>reject(tx.error);
+tx.onabort=()=>reject(tx.error||new Error("資料庫操作中止"));
+});
+}
+
+function uid(){
+if(window.crypto&&crypto.randomUUID){
+return crypto.randomUUID();
+}
+return Date.now()+"-"+Math.random().toString(36).slice(2);
+}
+
+function button(text,action,cls){
+const b=document.createElement("button");
+b.textContent=text;
+b.className=cls||"gray";
+b.onclick=action;
+return b;
+}
+
+function selectedPhotos(){
+return draft().references.map(id=>
+photos.find(p=>p.id===id)
+).filter(Boolean);
+}
+
+function signature(){
+return JSON.stringify([
+state.type,
+fields().map(f=>[f[0],clean(draft()[f[0]])]),
+draft().references,
+selectedPhotos().map(p=>[p.id,p.name,p.category]),
+state.profile
+]);
+}
+
+function currentResult(){
+const r=state.results[state.type];
+return r&&r.signature===signature()?r:null;
+}
+
+function showResult(){
+const r=currentResult();
+el("output").value=r?r.output:"";
+el("report").textContent=r?r.report:"";
+el("resultStatus").textContent=r?
+(r.report?"已保留完整指令及檢查報告":"完整指令已儲存"):
+"尚未生成，或設定已修改，請重新產生指令。";
+}
+
+function invalidate(){
+delete state.results[state.type];
+showResult();
+}
+
+function storeResult(output,report){
+state.results[state.type]={
+signature:signature(),
+output:output,
+report:report||"",
+date:new Date().toISOString()
+};
+const saved=save();
+showResult();
+if(!saved){
+el("resultStatus").textContent="結果尚未成功儲存";
+}
+}
+
+function renderProfile(){
+profileKeys.forEach(k=>{
+el(k).value=state.profile[k]||"";
+});
+}
+
+function renderPhotos(){
+photoURLs.forEach(url=>URL.revokeObjectURL(url));
+photoURLs=[];
+const root=el("photoGrid");
+root.innerHTML="";
+
+if(!photos.length){
+root.textContent="目前尚未加入參考照片";
+}
+
+photos.forEach(p=>{
+const card=document.createElement("div");
+card.className="photo";
+
+const img=document.createElement("img");
+const url=URL.createObjectURL(p.blob);
+photoURLs.push(url);
+img.src=url;
+img.alt=p.name;
+card.appendChild(img);
+
+const title=document.createElement("p");
+title.textContent=p.name+"｜"+p.category;
+card.appendChild(title);
+
+card.appendChild(button("更換照片",()=>{
+const input=document.createElement("input");
+input.type="file";
+input.accept="image/*";
+
+input.onchange=async()=>{
+const file=input.files[0];
+if(!file)return;
+
+try{
+validatePhoto(file);
+await dbAction("readwrite",store=>
+store.put({...p,blob:file})
+);
+state.results={};
+save();
+await refreshPhotos();
+}catch(e){
+alert(e.message||"照片更換失敗");
+}
+};
+
+input.click();
+},"blue"));
+
+card.appendChild(button("刪除",async()=>{
+if(!confirm("確定刪除這張參考照片？"))return;
+
+try{
+await dbAction("readwrite",store=>store.delete(p.id));
+
+Object.keys(state.drafts).forEach(k=>{
+const d=state.drafts[k];
+if(Array.isArray(d.references)){
+d.references=d.references.filter(id=>id!==p.id);
+}
+});
+
+state.results={};
+save();
+await refreshPhotos();
+}catch(e){
+alert("照片刪除失敗");
+}
+},"red"));
+
+root.appendChild(card);
+});
+
+renderReferences();
+showResult();
+}
+
+async function refreshPhotos(){
+photos=await dbAction("readonly",store=>store.getAll());
+renderPhotos();
+}
+
+function validatePhoto(file){
+if(!file.type.startsWith("image/")){
+throw new Error("請選擇有效圖片檔案");
+}
+if(file.size>MAXPHOTO){
+throw new Error("單張照片不可超過10MB");
+}
+}
+
+function renderReferences(){
+const root=el("referenceList");
+root.innerHTML="";
+
+if(!photos.length){
+root.textContent="請先在個人專屬參考圖庫加入照片";
+return;
+}
+
+photos.forEach(p=>{
+const selected=draft().references.includes(p.id);
+
+root.appendChild(button(
+(selected?"已選取｜":"選取｜")+p.name,
+()=>{
+const d=draft();
+
+if(d.references.includes(p.id)){
+d.references=d.references.filter(id=>id!==p.id);
+}else{
+d.references.push(p.id);
+}
+
+invalidate();
+save();
+renderReferences();
+},
+selected?"purple":"gray"
+));
+});
+
+selectedPhotos().forEach((p,i)=>{
+const text=document.createElement("p");
+text.textContent="@Image"+(i+1)+"："+p.name+"（"+p.category+"）";
+root.appendChild(text);
+});
+}
+
+function renderPlatforms(){
+const root=el("platformLinks");
+root.innerHTML="";
+
+platforms[state.type].forEach(p=>{
+const a=document.createElement("a");
+a.href=p[1];
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.className="link blue";
+a.textContent=p[0]+" ↗";
+root.appendChild(a);
+});
+}
+
+function render(){
+el("type").value=state.type;
+el("fields").innerHTML="";
+el("visualTools").hidden=state.type==="music";
+
+fields().forEach(f=>{
+const key=f[0];
+const label=document.createElement("label");
+label.textContent=f[1];
+
+const input=document.createElement("textarea");
+input.id="field_"+key;
+input.value=clean(draft()[key]);
+
+input.oninput=()=>{
+draft()[key]=input.value;
+invalidate();
+save();
+};
+
+label.appendChild(input);
+
+if(presets[key]){
+const select=document.createElement("select");
+select.add(new Option("選擇專業預設",""));
+
+presets[key].forEach(v=>{
+select.add(new Option(v,v));
+});
+
+select.onchange=()=>{
+if(select.value){
+input.value=select.value;
+input.oninput();
+select.value="";
+}
+};
+
+label.appendChild(select);
+}
+
+el("fields").appendChild(label);
+});
+
+renderReferences();
+renderPlatforms();
+renderRecords();
+showResult();
+}
+
+function addRule(rule,prefix){
+const input=el("field_rules");
+if(!input)return;
+
+const lines=input.value.split("\n").filter(line=>
+line&&(!prefix||!line.startsWith(prefix))
+);
+
+if(!lines.includes(rule))lines.push(rule);
+
+input.value=lines.join("\n");
+input.oninput();
+}
+
+function build(){
+const d=draft();
+const p=state.profile;
+let text="CREATIVE PRODUCTION BRIEF\n\n";
+text+="創作類型："+names[state.type]+"\n\n";
+
+fields().forEach(f=>{
+const value=clean(d[f[0]]);
+if(value)text+=f[1]+"：\n"+value+"\n\n";
+});
+
+if(clean(p.preferences)){
+text+="個人創作偏好：\n"+p.preferences+"\n\n";
+}
+
+const refs=state.type==="music"?[]:selectedPhotos();
+
+if(refs.length){
+text+="參考圖片對應：\n";
+
+refs.forEach((r,i)=>{
+text+="@Image"+(i+1)+"："+r.name+"｜"+r.category+"\n";
+});
+
+text+="請依上述順序將實際照片附加至製作平台。若平台不支援圖片代號，請以文字描述對應照片。\n\n";
+}
+
+text+="固定製作要求：\n";
+
+if(state.type==="music"){
+text+="旋律具有鮮明特色、感染力與記憶點。避免平淡旋律及單調編曲。\n";
+}else{
+text+="保持指定角色一致性、自然五官及合理身體比例。避免肢體變形、過度磨皮及不自然表情。\n";
+}
+
+if(state.type==="video"&&!clean(d.audio)){
+text+="預設保留自然環境音，不加入背景音樂。\n";
+}
+
+if(state.type==="social"||state.type==="business"){
+text+="對外文案語言："+p.language+"。\n";
+text+="標題不超過20字，提供五個不重複的相關標籤。不得捏造事實。\n";
+
+if(clean(p.fixedTag)){
+text+="五個標籤必須包含："+p.fixedTag+"\n";
+}
+}
+
+text+="\nTRIPLE-PASS QUALITY CONTROL\n";
+text+="第一輪：核對所有創作需求及參考素材是否完整。\n";
+text+="第二輪：檢查角色、風格、構圖、規格與設定一致性。\n";
+text+="第三輪：檢查禁止事項、遺漏、錯誤及指令衝突。\n";
+text+="發現問題必須修正後重新檢查。\n";
+text+="禁止未經實際檢查便宣告通過。\n";
+text+="確認無誤後才開始製作。";
+
+return text;
+}
+
+function generate(){
+const output=build();
+const old=currentResult();
+
+storeResult(
+output,
+old&&old.output===output?old.report:""
+);
+
+return output;
+}
+
+function check(){
+const d=draft();
+const a=[],b=[],c=[],notes=[];
+
+if(!clean(d.subject))a.push("缺少創作主題");
+if(!clean(d.style))a.push("缺少創作風格");
+
+if(state.type!=="music"){
+if(!/^[1-9]\d*:[1-9]\d*$/.test(clean(d.ratio))){
+b.push("請確認輸出比例");
+}
+
+[
+["hair","髮型"],
+["outfit","服裝"],
+["accessories","飾品"],
+["pose","姿勢"],
+["scene","場景"],
+["lighting","燈光"],
+["camera","鏡頭與構圖"]
+].forEach(f=>{
+if(!clean(d[f[0]])){
+notes.push(f[1]+"尚未指定，可由AI依主題設計");
+}
+});
+
+if(d.references.length!==selectedPhotos().length){
+a.push("部分參考照片不存在，請重新選取");
+}
+
+if(selectedPhotos().length){
+notes.push("製作時必須將實際參考照片依序附加至外部AI平台");
+}
+}
+
+if(state.type==="video"){
+const seconds=Number(d.seconds);
+const shots=Number(d.shots);
+
+if(!Number.isFinite(seconds)||seconds<=0){
+b.push("影片秒數必須為正數");
+}
+
+if(!Number.isInteger(shots)||shots<=0){
+b.push("分鏡數量必須為正整數");
+}
+
+if(shots>1&&/continuous single shot|單鏡頭/i.test(clean(d.cuts))){
+c.push("多分鏡與單鏡頭設定可能衝突");
+}
+
+if(seconds>0&&shots>0&&seconds/shots<0.5){
+notes.push("平均鏡頭不足0.5秒，請確認剪輯節奏");
+}
+}
+
+if(state.type==="music"){
+[
+["genre","音樂曲風"],
+["voice","演唱方式"],
+["hook","記憶點"],
+["melody","旋律方向"],
+["structure","歌曲結構"]
+].forEach(f=>{
+if(!clean(d[f[0]]))notes.push(f[1]+"尚未指定");
+});
+}
+
+const rules=clean(d.rules);
+
+if(rules.includes("完整造型鎖定")&&
+(clean(d.hair)||clean(d.outfit)||clean(d.accessories))){
+c.push("完整造型鎖定與新造型欄位可能衝突");
+}
+
+if(rules.includes("完整造型鎖定")&&
+rules.includes("專屬人物規範")){
+c.push("請確認人物規範與完整造型鎖定是否一致");
+}
+
+if(state.type==="social"||state.type==="business"){
+if(Array.from(clean(d.headline)).length>20){
+c.push("標題超過20字");
+}
+
+if(clean(d.tags)){
+const tags=clean(d.tags).match(/#[^\s#]+/g)||[];
+
+if(tags.length!==5||new Set(tags).size!==5){
+c.push("標籤必須為五個且不可重複");
+}
+
+if(clean(state.profile.fixedTag)&&
+!tags.includes(clean(state.profile.fixedTag))){
+c.push("缺少個人固定標籤");
+}
+}
+
+if(!clean(d.facts)){
+notes.push("尚未提供事實來源，涉及新聞或商品資訊時必須先查證");
+}
+}
+
+if(state.type==="business"&&!clean(d.product)){
+a.push("缺少商品或服務名稱");
+}
+
+const output=build();
+
+[
+["hair","髮型"],
+["outfit","服裝"],
+["accessories","飾品"]
+].forEach(f=>{
+const value=clean(d[f[0]]).toLowerCase();
+
+if(value&&state.history.some(r=>
+r.type===state.type&&
+r.prompt!==output&&
+clean(r.draft.subject)!==clean(d.subject)&&
+clean(r.draft[f[0]]).toLowerCase()===value
+)){
+notes.push("歷史造型可能重複："+f[1]);
+}
+});
+
+let report="第一輪｜需求完整性\n";
+report+=a.join("\n")||"未發現可偵測問題";
+report+="\n\n第二輪｜規格與設定\n";
+report+=b.join("\n")||"未發現可偵測問題";
+report+="\n\n第三輪｜禁止事項與衝突\n";
+report+=c.join("\n")||"未發現可偵測問題";
+
+if(notes.length){
+report+="\n\n補充提醒：\n"+notes.map(n=>"• "+n).join("\n");
+}
+
+report+="\n\n欄位檢查結果：";
+report+=a.length+b.length+c.length?
+"發現問題，請修正後重新檢查。":
+"未發現目前規則可偵測的錯誤。";
+
+report+="\n\n本結果不代表AI已完成語意審查、照片比對或成品驗證。";
+
+storeResult(output,report);
+el("report").scrollIntoView();
+}
+
+function snapshot(name){
+const r=currentResult();
+
+return {
+name:name,
+type:state.type,
+draft:clone(draft()),
+prompt:build(),
+report:r?r.report:"",
+date:new Date().toISOString()
+};
+}
+
+function renderRecords(){
+["history","templates"].forEach(group=>{
+const root=el(group);
+root.innerHTML="";
+
+if(!state[group].length){
+root.textContent="目前沒有紀錄";
+return;
+}
+
+state[group].forEach((record,index)=>{
+const row=document.createElement("div");
+row.className="record";
+
+const title=document.createElement("p");
+title.textContent=record.name+"｜"+names[record.type];
+row.appendChild(title);
+
+row.appendChild(button("套用",()=>{
+if(!confirm("確定套用？將取代該創作中心目前草稿。"))return;
+
+state.type=record.type;
+state.drafts[record.type]=clone(record.draft);
+delete state.results[record.type];
+storeResult(build(),"");
+render();
+el("studio").scrollIntoView();
+}));
+
+row.appendChild(button("刪除",()=>{
+if(confirm("確定刪除此紀錄？")){
+state[group].splice(index,1);
+save();
+renderRecords();
+}
+},"red"));
+
+root.appendChild(row);
+});
+});
+}
+
+el("saveProfile").onclick=()=>{
+const previous=JSON.stringify(state.profile);
+
+profileKeys.forEach(k=>{
+state.profile[k]=el(k).value.trim();
+});
+
+if(previous!==JSON.stringify(state.profile)){
+state.results={};
+}
+
+save();
+showResult();
+alert("個人設定已儲存");
+};
+
+el("addPhoto").onclick=async()=>{
+const file=el("photoFile").files[0];
+
+if(!file){
+alert("請先選擇照片");
+return;
+}
+
+try{
+validatePhoto(file);
+
+const photo={
+id:uid(),
+name:clean(el("photoName").value)||file.name,
+category:el("photoCategory").value,
+blob:file
+};
+
+await dbAction("readwrite",store=>store.put(photo));
+
+el("photoName").value="";
+el("photoFile").value="";
+el("photoStatus").textContent="照片已加入本機圖庫";
+
+await refreshPhotos();
+}catch(e){
+el("photoStatus").textContent=e.message||"照片儲存失敗";
+}
+};
+
+el("type").onchange=()=>{
+state.type=el("type").value;
+save();
+render();
+};
+
+el("applyPerson").onclick=()=>{
+const p=state.profile;
+
+if(!p.personName){
+alert("請先建立並儲存專屬人物設定");
+return;
+}
+
+addRule(
+"專屬人物規範："+p.personName+
+"。以指定人物參考照片為唯一臉孔依據，保留五官、臉型及辨識特徵。"+
+p.personRules,
+"專屬人物規範："
+);
+};
+
+el("applyPet").onclick=()=>{
+const p=state.profile;
+
+if(!p.petName){
+alert("請先建立並儲存專屬寵物設定");
+return;
+}
+
+addRule(
+"專屬寵物規範："+p.petName+
+"。保持指定寵物的外貌、毛色及身體比例。"+
+p.petRules,
+"專屬寵物規範："
+);
+};
+
+el("applyLock").onclick=()=>{
+addRule(
+"完整造型鎖定：保留指定參考人物的五官、膚色、髮型、服裝、飾品及身材比例，不任意重新設計。",
+"完整造型鎖定："
+);
+};
+
+el("generate").onclick=generate;
+el("check").onclick=check;
+
+el("reset").onclick=()=>{
+if(confirm("確定清空目前草稿及生成結果？圖庫、模板及歷史紀錄會保留。")){
+delete state.drafts[state.type];
+delete state.results[state.type];
+save();
+render();
+}
+};
+
+el("copy").onclick=()=>{
+const text=el("output").value||generate();
+
+function fallback(){
+el("output").focus();
+el("output").select();
+el("output").setSelectionRange(0,text.length);
+
+try{
+if(document.execCommand("copy")){
+alert("完整指令已複製");
+return;
+}
+}catch(e){}
+
+alert("請手動複製已選取的文字");
+}
+
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>{
+alert("完整指令已複製");
+}).catch(fallback);
+}else{
+fallback();
+}
+};
+
+el("saveHistory").onclick=()=>{
+const record=snapshot(clean(draft().subject)||"未命名");
+const index=state.history.findIndex(r=>r.prompt===record.prompt);
+
+if(index===-1){
+state.history.unshift(record);
+}else{
+state.history[index]=record;
+}
+
+save();
+renderRecords();
+};
+
+el("saveTemplate").onclick=()=>{
+const name=clean(el("templateName").value);
+
+if(!name){
+alert("請輸入模板名稱");
+return;
+}
+
+state.templates.unshift(snapshot(name));
+el("templateName").value="";
+save();
+renderRecords();
+};
+
+function blobToDataURL(blob){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>reject(reader.error);
+reader.readAsDataURL(blob);
+});
+}
+
+el("backup").onclick=async()=>{
+try{
+el("backupStatus").textContent="正在整理備份資料";
+
+const all=await dbAction("readonly",store=>store.getAll());
+const photoData=[];
+
+for(const p of all){
+photoData.push({
+id:p.id,
+name:p.name,
+category:p.category,
+data:await blobToDataURL(p.blob)
+});
+}
+
+const backup={
+format:"AI-Creative-Toolkit-Public",
+version:VERSION,
+state:state,
+photos:photoData
+};
+
+const blob=new Blob(
+[JSON.stringify(backup)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+
+link.href=url;
+link.download="AI-Creative-Toolkit-Public-Backup.json";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),30000);
+
+el("backupStatus").textContent="備份已產生，請確認下載結果";
+}catch(e){
+el("backupStatus").textContent="備份失敗，請確認瀏覽器儲存空間";
+}
+};
+
+function dataURLToBlob(data){
+if(typeof data!=="string"||
+!/^data:image\/[a-zA-Z0-9.+-]+;base64,/.test(data)){
+throw new Error("無效照片資料");
+}
+
+const parts=data.split(",");
+const type=parts[0].slice(5,-7);
+const raw=atob(parts[1]);
+
+if(raw.length>MAXPHOTO){
+throw new Error("備份照片超過大小限制");
+}
+
+const bytes=new Uint8Array(raw.length);
+
+for(let i=0;i<raw.length;i++){
+bytes[i]=raw.charCodeAt(i);
+}
+
+return new Blob([bytes],{type:type});
+}
+
+el("restore").onchange=async()=>{
+const file=el("restore").files[0];
+if(!file)return;
+
+try{
+const backup=JSON.parse(await file.text());
+
+if(backup.format!=="AI-Creative-Toolkit-Public"||
+!Array.isArray(backup.photos)){
+throw new Error("備份格式不符");
+}
+
+const next=normalize(backup.state);
+if(!next)throw new Error("無效設定資料");
+
+const incoming=backup.photos.map(p=>{
+if(!object(p)||!clean(p.id)){
+throw new Error("無效照片紀錄");
+}
+
+return {
+id:clean(p.id),
+name:clean(p.name),
+category:clean(p.category),
+blob:dataURLToBlob(p.data)
+};
+});
+
+if(!confirm("還原備份將取代目前設定、照片、模板及歷史紀錄，確定繼續？")){
+return;
+}
+
+await dbAction("readwrite",store=>{
+store.clear();
+incoming.forEach(p=>store.put(p));
+});
+
+state=next;
+const saved=save();
+
+await refreshPhotos();
+renderProfile();
+render();
+
+el("backupStatus").textContent=saved?
+"備份已還原":
+"照片已還原，但設定儲存失敗";
+}catch(e){
+el("backupStatus").textContent="還原失敗："+(e.message||"未知錯誤");
+}finally{
+el("restore").value="";
+}
+};
+
+async function init(){
+load();
+renderProfile();
+render();
+save();
+
+try{
+db=await openDB();
+await refreshPhotos();
+el("photoStatus").textContent="本機照片資料庫已就緒";
+}catch(e){
+el("photoStatus").textContent="照片資料庫無法使用，其他創作功能仍可使用";
+}
+}
+
+init().catch(e=>{
+el("status").textContent="系統初始化失敗："+e.message;
+});
+
+})();
+</script>
+</body>
+</html>

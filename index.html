@@ -1,29 +1,59 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Creative Toolkit</title>
+<title>AI Creative Toolkit v1.2</title>
 <style>
 *{box-sizing:border-box}
-body{background:#0d1117;color:#f0f6fc;font-family:Arial,sans-serif;margin:0;padding:20px}
+body{background:#0d1117;color:#f0f6fc;font-family:Arial,sans-serif;margin:0;padding:18px}
 main{max-width:800px;margin:auto}
 h1{color:#58a6ff}
 .panel{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:20px;margin-bottom:20px}
-label{display:block;margin:16px 0 8px}
+label{display:block;margin:16px 0 8px;font-weight:bold}
 select,input,textarea{width:100%;padding:12px;background:#0d1117;color:white;border:1px solid #484f58;border-radius:8px;font-size:16px}
 textarea{min-height:130px;resize:vertical}
-button{width:100%;padding:14px;margin-top:12px;background:#238636;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer}
-.secondary{background:#21262d}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+button{width:100%;padding:14px;margin-top:12px;background:#238636;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.65}
+.blue{background:#1f6feb}
+.purple{background:#8957e5}
+.gray{background:#484f58}
+.red{background:#a52828}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-family:inherit}
 small{color:#8b949e}
+#status,#saveStatus{margin-top:12px;color:#58a6ff;line-height:1.6}
+.pass{color:#3fb950}
+.warning{color:#d29922}
+.error{color:#f85149}
 </style>
 </head>
 <body>
 <main>
+
 <h1>AI Creative Toolkit</h1>
 <p>AI 智慧創作工具箱</p>
-<small>Prompt Builder · Quality Control · Creative Workflow</small>
+<small>Creative Workflow · Quality Control · v1.2</small>
+
+<section class="panel">
+<h2>快速創作預設</h2>
+
+<button type="button" id="modelBtn" class="purple">
+套用我的專屬模特
+</button>
+
+<button type="button" id="petBtn" class="purple">
+套用 Miu Miu 專屬設定
+</button>
+
+<button type="button" id="rulesBtn" class="gray">
+加入固定創作規則
+</button>
+
+<div id="saveStatus" role="status" aria-live="polite">
+正在初始化自動儲存
+</div>
+</section>
 
 <section class="panel">
 <h2>創作指令產生器</h2>
@@ -38,13 +68,13 @@ small{color:#8b949e}
 </select>
 
 <label for="subject">創作主題</label>
-<textarea id="subject" placeholder="輸入你想創作的內容"></textarea>
+<textarea id="subject" placeholder="輸入創作主題"></textarea>
 
 <label for="reference">參考素材與人物設定</label>
-<textarea id="reference" placeholder="人物五官、參考圖片、角色一致性等"></textarea>
+<textarea id="reference" placeholder="人物五官、參考圖片及角色設定"></textarea>
 
 <label for="style">視覺或音樂風格</label>
-<input id="style" placeholder="電影級、寫實、流行電音等">
+<textarea id="style" placeholder="輸入創作風格"></textarea>
 
 <label for="ratio">輸出比例或規格</label>
 <select id="ratio">
@@ -57,34 +87,178 @@ small{color:#8b949e}
 </select>
 
 <label for="rules">特殊要求與禁止事項</label>
-<textarea id="rules" placeholder="輸入必須遵守的創作規則"></textarea>
+<textarea id="rules" placeholder="輸入特殊要求"></textarea>
 
-<button onclick="generate()">產生創作指令</button>
-<button class="secondary" onclick="validate()">執行三階段欄位檢查</button>
+<button type="button" id="generateBtn">
+產生創作指令
+</button>
+
+<button type="button" id="checkBtn" class="blue">
+執行三階段欄位檢查
+</button>
+
+<button type="button" id="resetBtn" class="red">
+清空所有創作資料
+</button>
+
+<div id="status" role="status" aria-live="polite">
+等待操作
+</div>
 </section>
 
-<section class="panel">
+<section class="panel" id="outputPanel">
 <h2>完整創作指令</h2>
 <pre id="output">尚未產生指令</pre>
-<button onclick="copyPrompt()">複製完整指令</button>
+<button type="button" id="copyBtn">
+複製完整指令
+</button>
 </section>
 
-<section class="panel">
+<section class="panel" id="reportPanel">
 <h2>品質檢查報告</h2>
-<pre id="report">尚未執行檢查</pre>
+<pre id="report" aria-live="polite">尚未執行檢查</pre>
 </section>
 
 <footer>
-<small>AI Creative Toolkit · MIT License</small>
+<small>AI Creative Toolkit · MIT License · v1.2</small>
 </footer>
+
 </main>
 
 <script>
-const get = id => document.getElementById(id);
-const val = id => get(id).value.trim();
+(function(){
+"use strict";
+
+const STORAGE_KEY="aiCreativeToolkit_v12";
+const fields=["type","subject","reference","style","ratio","rules"];
+
+function get(id){
+return document.getElementById(id);
+}
+
+function val(id){
+return get(id).value.trim();
+}
+
+function status(message){
+get("status").textContent=message;
+}
+
+function scrollToPanel(id){
+get(id).scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+}
+
+function save(){
+try{
+const data={};
+fields.forEach(function(id){
+data[id]=get(id).value;
+});
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+get("saveStatus").textContent="✓ 已自動儲存 "+new Date().toLocaleTimeString("zh-TW");
+}catch(error){
+get("saveStatus").textContent="⚠ 自動儲存失敗："+error.message;
+}
+}
+
+function restore(){
+try{
+const raw=localStorage.getItem(STORAGE_KEY);
+
+if(!raw){
+get("saveStatus").textContent="✓ 自動儲存功能已啟用";
+return;
+}
+
+const data=JSON.parse(raw);
+
+fields.forEach(function(id){
+if(typeof data[id]==="string"){
+get(id).value=data[id];
+}
+});
+
+get("saveStatus").textContent="✓ 已恢復上次創作資料";
+
+}catch(error){
+get("saveStatus").textContent="⚠ 無法恢復資料："+error.message;
+}
+}
+
+function invalidate(){
+get("output").textContent="欄位已修改，請重新產生指令。";
+get("report").textContent="欄位已修改，請重新執行檢查。";
+get("report").className="";
+status("等待重新檢查");
+}
+
+function appendUnique(id,text){
+const old=val(id);
+if(!old.includes(text)){
+get(id).value=old?old+"\n\n"+text:text;
+}
+}
+
+function applyModel(){
+appendUnique("reference",[
+"使用我的專屬模特參考圖片作為唯一人物臉孔依據。",
+"嚴格保留原始臉型、五官比例、辨識特徵及自然膚色。",
+"維持自然修長的國際時尚模特身材。",
+"參考圖片僅用於人物身份與五官，不得直接複製原始髮型、服裝及飾品。",
+"每次創作重新設計髮型、服裝、耳環、項鍊及整體造型。"
+].join("\n"));
+
+invalidate();
+save();
+status("✓ 已加入專屬模特設定");
+}
+
+function applyPet(){
+appendUnique("reference",[
+"使用 Miu Miu 專屬寵物參考圖片。",
+"保持原始臉孔、杏色捲毛、圓形深色眼睛、小黑鼻及小巧體型。",
+"禁止任意更換狗狗品種、毛色、臉孔及身材比例。",
+"保持自然動物解剖結構與角色一致性。"
+].join("\n"));
+
+invalidate();
+save();
+status("✓ 已加入 Miu Miu 專屬設定");
+}
+
+function applyRules(){
+let rules;
+
+if(val("type")==="AI 音樂創作"){
+rules=[
+"旋律必須具有鮮明特色及記憶點。",
+"避免平淡、過度重複且缺乏變化的編曲。",
+"檢查歌詞、旋律方向、節奏及歌曲結構是否一致。"
+];
+}else{
+rules=[
+"保持角色一致性及自然身體比例。",
+"禁止肢體變形、過度磨皮及不自然的五官。",
+"人物造型應符合主題，避免直接重複參考圖片的髮型及飾品。",
+"確保場景、構圖、光影及輸出規格一致。"
+];
+
+if(val("type")==="電影級影片製作"){
+rules.push("除非另有指定，禁止背景音樂，保留自然環境音。");
+}
+}
+
+appendUnique("rules",rules.join("\n"));
+invalidate();
+save();
+status("✓ 已加入固定創作規則");
+}
 
 function generate(){
-const prompt = [
+const prompt=[
 "CREATIVE PRODUCTION BRIEF",
 "創作類型："+val("type"),
 "創作主題："+val("subject"),
@@ -94,62 +268,184 @@ const prompt = [
 "特殊要求："+val("rules"),
 "",
 "TRIPLE-PASS QUALITY CONTROL",
-"第一輪：檢查所有需求是否完整。",
-"第二輪：檢查人物、風格、構圖與規格是否一致。",
-"第三輪：檢查禁止事項、遺漏及指令衝突。",
-"發現錯誤必須修正並重新檢查。",
+"第一輪：逐項檢查所有創作需求是否完整。",
+"第二輪：檢查參考素材、創作風格、構圖、內容及輸出規格是否一致。",
+"第三輪：檢查禁止事項、遺漏、錯誤及指令衝突。",
+"任何一輪發現問題，必須修正後重新執行三輪檢查。",
+"禁止未經實際檢查便宣告通過。",
 "三輪確認無誤後才可開始製作。"
 ].join("\n");
 
 get("output").textContent=prompt;
-get("report").textContent="尚未執行檢查";
+return prompt;
 }
 
-function validate(){
+function runCheck(){
+status("正在執行三階段欄位檢查……");
+
+try{
 generate();
 
-const missing=[];
-if(!val("subject")) missing.push("創作主題");
-if(!val("style")) missing.push("創作風格");
-
+const first=[];
 const second=[];
-if(!val("reference")) second.push("尚未填寫參考素材");
-if(val("ratio")==="不適用" && val("type")!=="AI 音樂創作"){
+const third=[];
+
+if(!val("type")){
+first.push("缺少創作類型");
+}
+
+if(!val("subject")){
+first.push("缺少創作主題");
+}
+
+if(!val("style")){
+first.push("缺少創作風格");
+}
+
+if(!val("reference")){
+second.push("尚未填寫參考素材或無參考說明");
+}
+
+if(!val("ratio")){
+second.push("缺少輸出規格");
+}
+
+if(val("ratio")==="不適用" &&
+val("type")!=="AI 音樂創作"){
 second.push("請確認輸出比例");
 }
 
-const third=[];
-if(!val("rules")) third.push("尚未填寫特殊要求與禁止事項");
+if(!val("rules")){
+third.push("尚未填寫特殊要求與禁止事項");
+}
+
+const total=first.length+second.length+third.length;
 
 get("report").textContent=[
-"第一輪｜基本需求",
-missing.length ? missing.join("、")+" 尚未填寫" : "基本欄位完整",
+"第一輪｜基本需求檢查",
+first.length?"⚠ "+first.join("、"):"✓ 基本欄位完整",
 "",
-"第二輪｜參考與規格",
-second.length ? second.join("、") : "參考與規格欄位完整",
+"第二輪｜參考素材與規格檢查",
+second.length?"⚠ "+second.join("、"):"✓ 參考與規格欄位完整",
 "",
-"第三輪｜特殊限制",
-third.length ? third.join("、") : "限制欄位完整",
+"第三輪｜特殊限制檢查",
+third.length?"⚠ "+third.join("、"):"✓ 限制欄位完整",
 "",
-missing.length+second.length+third.length
-? "結果：請補充上述資料。"
-: "結果：欄位檢查通過。",
+total===0?"結果：三階段欄位檢查通過。":"結果：發現 "+total+" 項待補充問題。",
 "",
-"注意：本工具僅執行欄位檢查，實際語意、人物一致性及指令衝突仍需人工或 AI 審查。"
+"檢查時間："+new Date().toLocaleString("zh-TW"),
+"",
+"注意：本工具僅執行欄位完整性及基本規格檢查。真正的語意、人物一致性及指令衝突審查，仍須由人工或 AI 執行。"
 ].join("\n");
+
+get("report").className=total===0?"pass":"warning";
+
+status(total===0?
+"✓ 三階段欄位檢查完成":
+"⚠ 請查看待補充項目");
+
+save();
+scrollToPanel("reportPanel");
+
+}catch(error){
+get("report").textContent="檢查失敗："+error.message;
+get("report").className="error";
+status("檢查發生錯誤："+error.message);
+alert("檢查發生錯誤："+error.message);
+}
 }
 
 async function copyPrompt(){
-if(get("output").textContent==="尚未產生指令"){
-generate();
-}
+const prompt=generate();
+
 try{
-await navigator.clipboard.writeText(get("output").textContent);
-alert("指令已複製");
-}catch(e){
+if(navigator.clipboard &&
+navigator.clipboard.writeText){
+await navigator.clipboard.writeText(prompt);
+}else{
+const temp=document.createElement("textarea");
+temp.value=prompt;
+document.body.appendChild(temp);
+temp.select();
+temp.setSelectionRange(0,temp.value.length);
+const copied=document.execCommand("copy");
+temp.remove();
+
+if(!copied){
+throw new Error("複製失敗");
+}
+}
+
+status("✓ 完整指令已複製");
+alert("完整指令已複製");
+
+}catch(error){
 alert("無法自動複製，請長按指令文字手動複製。");
+scrollToPanel("outputPanel");
 }
 }
+
+function resetAll(){
+if(!confirm("確定清空所有創作資料及本機儲存紀錄？")){
+return;
+}
+
+fields.forEach(function(id){
+if(get(id).tagName==="SELECT"){
+get(id).selectedIndex=0;
+}else{
+get(id).value="";
+}
+});
+
+get("output").textContent="尚未產生指令";
+get("report").textContent="尚未執行檢查";
+get("report").className="";
+
+try{
+localStorage.removeItem(STORAGE_KEY);
+get("saveStatus").textContent="✓ 已清空創作資料";
+}catch(error){
+get("saveStatus").textContent="⚠ 無法清除本機紀錄";
+}
+
+status("等待新的創作");
+}
+
+get("modelBtn").addEventListener("click",applyModel);
+get("petBtn").addEventListener("click",applyPet);
+get("rulesBtn").addEventListener("click",applyRules);
+get("checkBtn").addEventListener("click",runCheck);
+get("copyBtn").addEventListener("click",copyPrompt);
+get("resetBtn").addEventListener("click",resetAll);
+
+get("generateBtn").addEventListener("click",function(){
+try{
+generate();
+save();
+status("✓ 創作指令已產生");
+scrollToPanel("outputPanel");
+}catch(error){
+alert("指令產生失敗："+error.message);
+}
+});
+
+fields.forEach(function(id){
+get(id).addEventListener("input",function(){
+invalidate();
+save();
+});
+
+get(id).addEventListener("change",function(){
+invalidate();
+save();
+});
+});
+
+restore();
+status("✓ 系統初始化完成，可以開始操作");
+
+})();
 </script>
 </body>
 </html>

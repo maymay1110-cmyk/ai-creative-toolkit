@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>AI 智慧創作工具箱 v1.4.6</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>AI 智慧創作工具箱 v1.4.6 公開版</title><style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:auto;max-width:900px;padding:16px;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}h1{color:#58a6ff;font-size:27px}h2{font-size:20px}section{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;margin:16px 0}label{display:block;margin-top:12px}input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #484f58;border-radius:8px;background:#0d1117;color:#fff;font-size:16px}textarea{min-height:72px}button,a.link{display:inline-block;background:#238636;color:white;border:0;border-radius:8px;padding:11px 14px;margin:5px 4px 5px 0;font-size:15px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.blue{background:#1f6feb!important}.gray{background:#30363d!important}.red{background:#b62324!important}.purple{background:#8957e5!important}a,summary{color:#58a6ff}small{color:#aab5c1}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#output{min-height:280px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.photo{border:1px solid #484f58;padding:10px;border-radius:9px;overflow-wrap:anywhere}.photo img{width:100%;height:140px;object-fit:contain}.notice{border-left:3px solid #58a6ff;padding:10px;background:#0d1117}.record{border-bottom:1px solid #30363d;padding:10px 0}input[type=checkbox]{width:auto;margin-right:8px}nav a{display:inline-block;margin:5px 12px 5px 0}[hidden]{display:none!important}.field{margin:12px 0}.field small{display:block}.advanced{border-top:1px solid #30363d;padding-top:8px}summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #58a6ff}</style></head><body>
-<header><h1>AI 智慧創作工具箱</h1><p>v1.4.6｜大眾公開版</p><p>不懂 AI、不會寫指令，也能開始創作。</p><p id="status" role="status"></p><nav><a href="#studio">開始創作</a><a href="#library">參考圖庫</a><a href="#profile">個人設定</a><a href="#result">製作指令</a><a href="#records">創作紀錄</a></nav></header>
+<header><h1>AI 智慧創作工具箱</h1><p>v1.4.6 公開版</p><p>不懂 AI、不會寫指令，也能開始創作。</p><p id="status" role="status"></p><nav><a href="#backupSection">資料備份</a> <a href="#studio">開始創作</a><a href="#library">參考圖庫</a><a href="#profile">個人設定</a><a href="#result">製作指令</a><a href="#records">創作紀錄</a></nav></header>
 <section id="studio"><h2>01｜五大創作中心</h2><p class="notice">選主題、挑選喜歡的效果、生成指令。空白的選填項目可交由外部 AI 設計。此工具免費提供規則式指令，不直接製作成品。</p><label>創作中心<select id="type"></select></label><label>操作模式<select id="mode"><option value="basic">新手快速模式</option><option value="advanced">進階完整模式</option></select></label><div id="fields"></div><div id="visualTools"><h3>專業攝影風格組合</h3><select id="package"></select><button id="applyPackage" class="purple">套用風格組合</button><button id="rememberStyle" class="gray">記住目前攝影風格</button><button id="reuseStyle" class="blue">沿用已記住風格</button><h3>角色與參考照片</h3><button id="applyPerson" class="purple">套用專屬人物</button><button id="applyPet" class="purple">套用專屬寵物</button><button id="applyLock" class="purple">完整造型鎖定</button><div id="referenceList"></div><a href="https://github.com/anhao/ai-pose-gallery-zh" target="_blank" rel="noopener noreferrer">外部姿勢圖庫</a></div><p><button id="generate">生成指令並檢查三階段</button><button id="check" class="blue">重新檢查</button><button id="reset" class="red">清空目前草稿</button></p></section>
 <section id="result"><h2>02｜完整創作指令</h2><p id="resultStatus" role="status"></p><textarea id="output" readonly aria-label="完整指令"></textarea><button id="copy">複製完整指令</button><button id="saveHistory" class="blue">儲存創作紀錄</button><pre id="report"></pre><small>本機檢查不能代替 AI 語意審查、照片比對或成品驗證。</small></section>
 <section><h2>03｜成品問題修正</h2><p>勾選實際成品的問題，生成修正指令，並在原 AI 平台附上成品與原始參考素材。</p><div id="issues"></div><label>其他問題或希望保留的細節<textarea id="repairExtra"></textarea></label><button id="repair">生成修正指令</button><textarea id="repairOutput" readonly aria-label="修正指令"></textarea><button id="copyRepair" class="blue">複製修正指令</button></section>
@@ -8,7 +8,7 @@
 <section id="profile"><h2>05｜個人專屬設定</h2><div id="profileFields"></div><button id="saveProfile">儲存個人設定</button></section>
 <section id="library"><h2>06｜個人參考圖庫</h2><p class="notice">照片只存於目前瀏覽器，請勿加入未獲授權的照片。單張上限10MB。</p><label>名稱<input id="photoName"></label><label>照片用途<select id="photoCategory"></select></label><label>照片<input type="file" id="photoFile" accept="image/*"></label><button id="addPhoto" class="purple">加入圖庫</button><p id="photoStatus" role="status"></p><div id="photoGrid" class="grid"></div></section>
 <section id="records"><h2>07｜自訂模板</h2><input id="templateName" placeholder="模板名稱"><button id="saveTemplate" class="purple">儲存模板</button><div id="templates"></div><h2>08｜歷史紀錄</h2><div id="history"></div></section>
-<section><h2>09｜資料備份</h2><button id="backup" class="gray">匯出設定及照片</button><label>還原備份<input id="restore" type="file" accept=".json,application/json"></label><p id="backupStatus"></p><small>備份可能包含私人資料，勿公開分享。</small></section><footer>v1.4.6｜<a href="https://github.com/maymay1110-cmyk/ai-creative-toolkit">開源專案與問題回報</a></footer>
+<section id="backupSection"><h2>09｜資料備份</h2><button id="backup" class="gray">匯出設定及照片</button><label>還原備份<input id="restore" type="file" accept=".json,application/json"></label><p id="backupStatus"></p><small>備份可能包含私人資料，勿公開分享。</small></section><footer>v1.4.6 公開版｜<a href="https://github.com/maymay1110-cmyk/ai-creative-toolkit">開源專案與問題回報</a></footer>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), KEY='aiCreativeToolkit_public_v144', DBNAME='aiCreativeToolkit_public_photos', VERSION='1.4.6', MAX=10*1024*1024, AUTO='交由 AI 依主題設計';
@@ -32,100 +32,923 @@ const musicCatalog={"genre": ["流行", "R&B", "民谣", "国风", "古风", "�
 field('customMusic','自定義指令（簡體中文，500字內）',[],true);field('recipe','音樂配方',musicCatalog.recipe,true);field('effects','音樂特效',musicCatalog.effects);field('officialTopic','官方話題（原始截圖，非即時）',musicCatalog.officialTopic);field('subGenre','輔助曲風',musicCatalog.genre);field('subMood','輔助情緒',musicCatalog.mood);field('model','創作模型',['Classic','Exploration']);for(const k of ['genre','mood','tempo','voice','instruments'])F[k].choices=[...musicCatalog[k],...F[k].choices.filter(x=>!musicCatalog[k].includes(x))];
 const common=['subject','style','reference'], visual=['subjectKind','lock','lockParts','bodyShape','hair','outfit','accessories','pose','scene','lighting','camera','framing','skin','ratio'], video=['seconds','shots','motion','dialogue','audio','cuts','shotStory'], music=['songTitle','model','recipe','genre','subGenre','voice','mood','subMood','tempo','effects','officialTopic','lyricsMode','lyrics','hook','structure','melody','instruments','arrangement','duration','extra','customMusic'], social=['audience','facts','headline','body','tags'], business=['brand','product','benefits','offer','cta','contact'];
 function fields(t){return [...common,...(t==='image'?visual:t==='video'?[...visual,...video]:t==='music'?music:t==='social'?[...social,...visual]:[...business,...social,...visual]),'rules'];}
-const multi=new Set(['lockParts','instruments','subMood','effects','rules','extra']);const noAuto=new Set(['subject','product','seconds','shots','ratio','lockParts','facts','brand','benefits','offer','contact','tags','reference','rules','repairExtra']);
-const packages={ '冷色夢幻時尚抓拍':{style:'國際精品時尚攝影',lighting:'冷色夢幻高亮柔光',camera:'狗仔紀實抓拍・前景遮擋',framing:'腰部以上、近景及極近特寫，禁止全身',skin:'真實毛孔與自然肌理',motion:'OTS、低高角度、側面、微距、甩鏡、快速推近、環繞',cuts:'硬切，禁止轉場',audio:'僅自然環境音，無背景音樂'},'國際精品時尚大片':{style:'國際精品時尚攝影',lighting:'精品棚拍柔光',camera:'85mm 淺景深肖像',framing:'全身',skin:'真實毛孔與自然肌理'},'電影級都市夜拍':{style:'電影級寫實風格',lighting:'冷色都市夜光',camera:'35mm 環境人像'},'自然柔光唯美寫真':{style:'自然紀實攝影',lighting:'自然窗光',camera:'50mm 自然透視'},'高級雜誌戲劇光影':{style:'國際精品時尚攝影',lighting:'暖色電影柔光',camera:'85mm 淺景深肖像'}};
-const expansions={'國際精品時尚攝影':'High-end editorial fashion photography; deliberate styling, premium material texture, controlled composition, realistic anatomical proportions, sophisticated color grading.','冷色夢幻高亮柔光':'Cool-toned dreamy Douyin high-key lighting, crisp photorealism, clean whites, subtle blue highlights, neutral skin tone, no yellow tint, controlled highlights.','自然窗光':'Soft directional window light, natural shadows, neutral white balance.','暖色電影柔光':'Warm cinematic soft key light, controlled contrast, natural skin texture.','精品棚拍柔光':'Large soft key, controlled fill and rim separation; preserve realistic fabric and skin texture.','冷色都市夜光':'Cool cinematic night lighting, realistic practical lights, controlled highlights and shadows.','狗仔紀實抓拍・前景遮擋':'Cinematic paparazzi street-fashion framing; heavy blurred foreground obstructions in each shot; candid gaze away from camera; no direct eye contact.','85mm 淺景深肖像':'85mm portrait perspective, shallow depth of field, sharply focused eyes, no wide-angle face distortion.','國際時裝模特身材':'Elegantly elongated, anatomically plausible fashion-model proportions; natural shoulder, torso and limb alignment; no artificially stretched limbs or extreme waist distortion.','短句反覆副歌':'Create a concise, distinctive melodic motif with a repeatable lyric hook; repeat with controlled variation and clear rhythmic accents.','男女對唱':'Distinct male and female parts, call-and-response, shared chorus with complementary harmonies.'};
-const platforms={image:[['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/'],['即夢 AI','https://jimeng.jianying.com/'],['Midjourney','https://www.midjourney.com/']],video:[['可靈 AI','https://klingai.com/'],['即夢 AI','https://jimeng.jianying.com/'],['Runway','https://runwayml.com/'],['Luma AI','https://lumalabs.ai/']],music:[['Suno','https://suno.com/'],['Udio','https://www.udio.com/']],social:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/'],['Gemini','https://gemini.google.com/']],business:[['ChatGPT','https://chatgpt.com/'],['Canva','https://www.canva.com/'],['Gemini','https://gemini.google.com/']]};
-function fresh(){return {version:VERSION,type:'image',profile:clone(defaults),drafts:{},results:{},history:[],templates:[],savedStyle:{}};}
+const multi=new Set(['lockParts','instruments','effects','rules','extra']);const noAuto=new Set(['subject','product','seconds','shots','ratio','lockParts','facts','brand','benefits','offer','contact','tags','reference','rules','repairExtra']); const packages={
+'冷色夢幻時尚抓拍':{style:'國際精品時尚攝影',lighting:'冷色夢幻高亮柔光',camera:'狗仔紀實抓拍・前景遮擋',framing:'腰部以上、近景及極近特寫，禁止全身',skin:'真實毛孔與自然肌理',motion:'OTS、低高角度、側面、微距、甩鏡、快速推近、環繞',cuts:'硬切，禁止轉場',audio:'僅自然環境音，無背景音樂'},
+'國際精品時尚大片':{style:'國際精品時尚攝影',lighting:'精品棚拍柔光',camera:'85mm 淺景深肖像',framing:'全身',skin:'真實毛孔與自然肌理'},
+'電影級都市夜拍':{style:'電影級寫實風格',lighting:'冷色都市夜光',camera:'35mm 環境人像'},
+'自然柔光唯美寫真':{style:'自然紀實攝影',lighting:'自然窗光',camera:'50mm 自然透視'},
+'高級雜誌戲劇光影':{style:'國際精品時尚攝影',lighting:'暖色電影柔光',camera:'85mm 淺景深肖像'}
+};
+const expansions={
+'國際精品時尚攝影':'High-end editorial fashion photography; deliberate styling, premium material texture, controlled composition, realistic anatomical proportions, sophisticated color grading.',
+'冷色夢幻高亮柔光':'Cool-toned dreamy Douyin high-key lighting, crisp photorealism, clean whites, subtle blue highlights, neutral skin tone, no yellow tint, controlled highlights.',
+'自然窗光':'Soft directional window light, natural shadows, neutral white balance.',
+'暖色電影柔光':'Warm cinematic soft key light, controlled contrast, natural skin texture.',
+'精品棚拍柔光':'Large soft key, controlled fill and rim separation; preserve realistic fabric and skin texture.',
+'冷色都市夜光':'Cool cinematic night lighting, realistic practical lights, controlled highlights and shadows.',
+'狗仔紀實抓拍・前景遮擋':'Cinematic paparazzi street-fashion framing; heavy blurred foreground obstructions in each shot; candid gaze away from camera; no direct eye contact.',
+'85mm 淺景深肖像':'85mm portrait perspective, shallow depth of field, sharply focused eyes, no wide-angle face distortion.',
+'國際時裝模特身材':'Elegantly elongated, anatomically plausible fashion-model proportions; natural shoulder, torso and limb alignment; no artificially stretched limbs or extreme waist distortion.',
+'短句反覆副歌':'Create a concise, distinctive melodic motif with a repeatable lyric hook; repeat with controlled variation and clear rhythmic accents.',
+'男女對唱':'Distinct male and female parts, call-and-response, shared chorus with complementary harmonies.'
+};
+const platforms={
+image:[['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/'],['即夢 AI','https://jimeng.jianying.com/'],['Midjourney','https://www.midjourney.com/']],
+video:[['可靈 AI','https://klingai.com/'],['即夢 AI','https://jimeng.jianying.com/'],['Runway','https://runwayml.com/'],['Luma AI','https://lumalabs.ai/']],
+music:[['Suno','https://suno.com/'],['Udio','https://www.udio.com/']],
+social:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/'],['Gemini','https://gemini.google.com/']],
+business:[['ChatGPT','https://chatgpt.com/'],['Canva','https://www.canva.com/'],['Gemini','https://gemini.google.com/']]
+};
+function fresh(){
+return {
+version:VERSION,
+type:'image',
+profile:clone(defaults),
+drafts:{},
+results:{},
+history:[],
+templates:[],
+savedStyle:{}
+};
+}
 let state=fresh(),photos=[],db=null,ready=false,urls=[],storageOK=true,busy=false;
-function normalize(raw){if(!obj(raw)||!obj(raw.drafts)||!Array.isArray(raw.history)||!Array.isArray(raw.templates))throw Error('無效的設定資料');const n=fresh();n.type=known(raw.type)?raw.type:'image';for(const k of Object.keys(defaults))if(typeof raw.profile?.[k]==='string')n.profile[k]=raw.profile[k];for(const t of Object.keys(names)){if(obj(raw.drafts[t]))n.drafts[t]=clone(raw.drafts[t]);if(obj(raw.results?.[t]))n.results[t]=clone(raw.results[t]);}for(const group of ['history','templates'])n[group]=raw[group].filter(r=>obj(r)&&known(r.type)&&obj(r.draft)).map(r=>({name:clean(r.name)||'未命名',type:r.type,draft:clone(r.draft),prompt:clean(r.prompt),report:clean(r.report),date:clean(r.date)}));if(obj(raw.savedStyle))n.savedStyle=clone(raw.savedStyle);return n;}
-function save(){if(!storageOK)return false;try{localStorage.setItem(KEY,JSON.stringify(state));$('status').textContent='● 本機資料已儲存';return true;}catch(e){$('status').textContent='本機儲存失敗，請先備份資料';return false;}}
-function load(){try{const raw=localStorage.getItem(KEY);if(raw)state=normalize(JSON.parse(raw));}catch(e){storageOK=false;$('status').textContent='舊資料讀取失敗，已停止自動覆寫；請先備份原資料。';}}
-function draft(){let d=state.drafts[state.type];if(!obj(d)){d={ratio:state.profile.defaultRatio||'9:16',references:[],mode:'basic'};state.drafts[state.type]=d;}if(!Array.isArray(d.references))d.references=[];return d;}
-const val=k=>clean(draft()[k]), explicit=k=>val(k)&&val(k)!==AUTO;
-function selected(){return draft().references.map(id=>photos.find(p=>p.id===id)).filter(Boolean);}
-function refsOf(cats){return selected().map((p,i)=>cats.includes(p.category)?'@Image'+(i+1):'').filter(Boolean);}
-function effectiveLock(){return val('lock')||(/完整造型鎖定/.test(val('rules'))?'完整造型鎖定':refsOf(faceCats).length?'僅鎖定五官與臉型':'不鎖定人物');}
-function parts(){const lock=effectiveLock();return lock==='完整造型鎖定'?['五官','臉型','膚色','身材','髮型','髮色','服裝','飾品']:lock==='僅鎖定五官與臉型'?['五官','臉型']:lock==='自訂鎖定項目'?val('lockParts').split(/\n|、|,/).map(clean).filter(Boolean):[];}
-const person=()=>val('subjectKind')==='人物'||refsOf(faceCats.concat(categories[2])).length>0||(/專屬人物規範/.test(val('rules')));
+function normalize(raw){
+if(!obj(raw)||!obj(raw.drafts)||!Array.isArray(raw.history)||!Array.isArray(raw.templates))throw Error('無效的設定資料');
+const n={...clone(raw),...fresh()};
+n.profile={...n.profile,...(obj(raw.profile)?clone(raw.profile):{})};
+for(const k of Object.keys(defaults)){
+if(typeof n.profile[k]!=='string')n.profile[k]=defaults[k];
+}
+n.type=known(raw.type)?raw.type:'image';
+for(const k of Object.keys(defaults)){
+if(typeof raw.profile?.[k]==='string')n.profile[k]=raw.profile[k];
+}
+for(const t of Object.keys(names)){
+if(obj(raw.drafts[t])){
+n.drafts[t]=clone(raw.drafts[t]);
+if(!Array.isArray(n.drafts[t].references))n.drafts[t].references=[];
+}
+if(obj(raw.results?.[t]))n.results[t]=clone(raw.results[t]);
+}
+for(const group of ['history','templates']){
+n[group]=raw[group].map(r=>{
+const valid=obj(r)&&known(r.type)&&obj(r.draft);
+if(!obj(r))return {
+name:'舊版未辨識紀錄',
+type:'legacy',
+draft:{},
+prompt:typeof r==='string'?r:JSON.stringify(r),
+report:'此筆舊資料格式無法直接套用，原始內容已保留。',
+date:'',
+legacy:true,
+legacyRaw:clone(r)
+};
+const item={
+...clone(r),
+name:clean(r.name)||'未命名',
+type:valid?r.type:'legacy',
+draft:obj(r.draft)?clone(r.draft):{},
+prompt:clean(r.prompt),
+report:clean(r.report),
+date:clean(r.date)
+};
+if(!valid){
+item.legacy=true;
+item.legacyRaw=Object.hasOwn(r,'legacyRaw')?clone(r.legacyRaw):clone(r);
+}
+return item;
+});
+}
+if(obj(raw.savedStyle))n.savedStyle=clone(raw.savedStyle);
+return n;
+}
+function save(){
+if(busy||!storageOK)return false;
+try{
+localStorage.setItem(KEY,JSON.stringify(state));
+$('status').textContent='● 本機資料已儲存';
+return true;
+}catch(e){
+$('status').textContent='本機儲存失敗，請先備份資料';
+return false;
+}
+}
+function load(){
+try{
+const raw=localStorage.getItem(KEY);
+if(raw){
+const parsed=JSON.parse(raw),next=normalize(parsed);
+if(next.history.length!==parsed.history.length||next.templates.length!==parsed.templates.length)throw Error('舊紀錄格式異常，禁止自動覆寫');
+state=next;
+}
+}catch(e){
+storageOK=false;
+$('status').textContent='舊資料讀取失敗，已停止自動覆寫；請先備份原資料。';
+}
+}
+function draft(){
+let d=state.drafts[state.type];
+if(!obj(d)){
+d={ratio:state.profile.defaultRatio||'9:16',references:[],mode:'basic'};
+state.drafts[state.type]=d;
+}
+if(!Array.isArray(d.references))d.references=[];
+return d;
+}
+const val=k=>clean(draft()[k]);
+const explicit=k=>val(k)&&val(k)!==AUTO;
+function selected(){
+return draft().references.map(id=>photos.find(p=>p.id===id)).filter(Boolean);
+}
+function refsOf(cats){
+return selected().map((p,i)=>cats.includes(p.category)?'@Image'+(i+1):'').filter(Boolean);
+}
+function effectiveLock(){
+const lock=val('lock');
+return lock||(/完整造型鎖定/.test(val('rules'))?'完整造型鎖定':refsOf(faceCats).length?'僅鎖定五官與臉型':'不鎖定人物');
+}
+function parts(){
+const lock=effectiveLock();
+return lock==='完整造型鎖定'
+?['五官','臉型','膚色','身材','髮型','髮色','服裝','飾品']
+:lock==='僅鎖定五官與臉型'
+?['五官','臉型']
+:lock==='自訂鎖定項目'
+?val('lockParts').split(/\n|、|,/).map(clean).filter(Boolean)
+:[];
+}
+const person=()=>explicit('subjectKind')
+?val('subjectKind')==='人物'
+:refsOf(faceCats.concat(categories[2])).length>0||/專屬人物規範/.test(val('rules'))||/人物|模特|人像|女性|男性|女孩|男孩|主播|女主角|男主角/.test(val('subject'));
 const visualType=()=>state.type!=='music';
-function signature(){return JSON.stringify([VERSION,state.type,draft(),state.profile,visualType()?selected().map(p=>[p.id,p.name,p.category]):[]]);}
-function currentResult(){let r=state.results[state.type];return r?.signature===signature()?r:null;}
-function showResult(){const r=currentResult();const old=state.results[state.type];$('output').value=r?.output||'';$('report').textContent=r?.report||'';$('copy').disabled=!r?.ok;$('saveHistory').disabled=!r?.ok;$('resultStatus').textContent=r?(r.ok?'三階段規則檢查完成，可複製。':'發現問題，修正後重新生成。'):old?'舊版或舊設定指令已保留於本機，請重新生成新版指令。':'請選擇設定並生成指令。';}
-function invalidate(){delete state.results[state.type];showResult();}
-function update(k,v){draft()[k]=v;invalidate();save();}
-function node(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
-function button(text,fn,cls='gray'){let b=node('button',text);b.className=cls;b.onclick=fn;return b;}
-function options(e,list,placeholder){e.replaceChildren();if(placeholder)e.add(new Option(placeholder,''));for(const v of list)e.add(new Option(v,v));}
-function renderProfile(){const root=$('profileFields');root.replaceChildren();for(const k of Object.keys(defaults)){const l=node('label',profileLabels[k]);let e=node(k==='defaultRatio'||k==='language'?'select':/Rules|preferences/.test(k)?'textarea':'input');e.id=k;if(k==='defaultRatio')options(e,ratios);if(k==='language')options(e,['繁體中文','簡體中文','英文']);e.value=state.profile[k];l.append(e);root.append(l);}}
+function signature(){
+return JSON.stringify([
+VERSION,
+state.type,
+draft(),
+state.profile,
+visualType()?selected().map(p=>[p.id,p.name,p.category]):[]
+]);
+}
+function currentResult(){
+let r=state.results[state.type];
+return r?.signature===signature()?r:null;
+}
+function showResult(){
+const r=currentResult();
+const old=state.results[state.type];
+$('output').value=r?.output||'';
+$('report').textContent=r?.report||'';
+$('copy').disabled=!r?.ok;
+$('saveHistory').disabled=!r?.ok;
+$('resultStatus').textContent=r
+?(r.ok?'三階段規則檢查完成，可複製。':'發現問題，修正後重新生成。')
+:old?'舊版或舊設定指令已保留於本機，請重新生成新版指令。'
+:'請選擇設定並生成指令。';
+}
+function invalidate(){
+delete state.results[state.type];
+showResult();
+}
+function update(k,v){
+if(busy)return;
+draft()[k]=v;
+invalidate();
+if(!save())$('resultStatus').textContent='草稿尚未儲存，請勿關閉頁面；可先複製內容或重試。';
+}
+function node(tag,text){
+const e=document.createElement(tag);
+if(text!==undefined)e.textContent=text;
+return e;
+}
+function button(text,fn,cls='gray'){
+let b=node('button',text);
+b.className=cls;
+b.onclick=fn;
+return b;
+}
+function options(e,list,placeholder){
+e.replaceChildren();
+if(placeholder)e.add(new Option(placeholder,''));
+for(const v of list)e.add(new Option(v,v));
+}
+function renderProfile(){
+const root=$('profileFields');
+root.replaceChildren();
+for(const k of Object.keys(defaults)){
+const l=node('label',profileLabels[k]);
+let e=node(k==='defaultRatio'||k==='language'?'select':/Rules|preferences/.test(k)?'textarea':'input');
+e.id=k;
+if(k==='defaultRatio')options(e,ratios);
+if(k==='language')options(e,['繁體中文','簡體中文','英文']);
+e.value=state.profile[k]??'';
+l.append(e);
+root.append(l);
+}
+} function applyStyle(s){
+if(busy)return;
+const t=state.type,previous=clone(state.drafts),results=clone(state.results);
+for(const [k,v] of Object.entries(s))if(fields(t).includes(k))draft()[k]=v;
+delete state.results[t];
+if(!save()){state.drafts=previous;state.results=results;}
+renderFields();
+showResult();
+}
+function addRule(text,prefix){
+draft().rules=[...val('rules').split('\n').filter(x=>x&&!x.startsWith(prefix)),text].join('\n');
+invalidate();
+save();
+renderFields();
+}
+function instrumental(){
+return val('voice')==='純音樂'||val('genre')==='纯音乐'||val('lyricsMode')==='純音樂無歌詞';
+}
+function build(){
+const d=draft(),t=state.type,p=state.profile,lock=parts();
+const lines=['CREATIVE PRODUCTION BRIEF','創作類型：'+names[t]];
+for(const k of fields(t)){
+if(['lock','lockParts'].includes(k)||!explicit(k))continue;
+if(t==='music'&&instrumental()&&['lyrics','lyricsMode','voice'].includes(k))continue;
+const v=val(k);
+const expanded=v.split('\n').map(x=>expansions[x]||'').filter(Boolean);
+lines.push(F[k].label+'：\n'+v+(expanded.length?'\n'+expanded.join('\n'):''));
+}
+if(p.preferences)lines.push('個人創作偏好：\n'+p.preferences+'\n不得覆蓋本次明確指定的設定。');
+if(visualType()&&selected().length){
+const role={
+'專屬人物臉孔':'人物五官及辨識特徵',
+'多角度五官參考':'同一人物的多角度臉部構造；不得混合不同人物',
+'身材比例參考':'身形與人體比例',
+'專屬寵物':'寵物外貌、毛色及體型',
+'服裝造型參考':'服裝及指定造型',
+'姿勢動作參考':'姿勢及動作',
+'場景環境參考':'場景及環境',
+'商品參考':'商品外觀及已確認的細節',
+'其他參考':'僅依使用者明確指示採用'
+};
+lines.push('參考圖片對應：\n'+selected().map((r,i)=>`@Image${i+1}：${r.name}｜${r.category}｜${role[r.category]||'指定參考用途'}`).join('\n')+'\n按上述順序附加實際照片。若平台不支援代號，請明確描述每張照片。不得混用各照片用途。');
+}
+if(visualType()&&person()){
+const ref=refsOf(faceCats);
+if(lock.length){
+lines.push('角色鎖定：\n'+(ref.length?ref.join('、')+' 為指定人物參考。':'依使用者提供的角色描述。')+'\n鎖定項目：'+lock.join('、')+'。保持辨識度，不任意美化或改變已鎖定特徵。'+(lock.includes('五官')?' 精確維持眼距、眉眼、鼻型、唇形及面部構造。':'')+(lock.includes('臉型')?' 維持顴骨、下顎線、臉部輪廓及比例。':''));
+}
+if(ref.length&&!lock.includes('身材')&&!refsOf([categories[2]]).length)lines.push('人物參考照只提供臉孔資料，不得以臉部近照推斷或複製原照片身材。依本次身材設定設計。');
+if(ref.length&&val('rules').includes('專屬人物規範'))lines.push('專屬人物規範對應：'+ref.join('、')+'。');
+const free=[['髮型','hair'],['服裝','outfit'],['飾品','accessories'],['姿勢','pose'],['背景','scene']].filter(([part,k])=>!lock.includes(part)&&!explicit(k)&&!(part==='髮型'&&lock.includes('髮色')));
+if(free.length)lines.push('本次重新設計（不得僅複製臉孔參考照片的造型）：'+free.map(x=>x[0]).join('、')+'。');
+lines.push('人體品質：肩頸、脊椎、骨盆、四肢比例及關節角度自然；手指數量與連接正確；避免拉伸、融合、重複肢體、扭曲透視、過度磨皮。服裝貼合合理，不穿模。以實際要求為準，不擅自改變角色。');
+}
+if(visualType()&&refsOf(['專屬寵物']).length)lines.push('寵物角色對應：'+refsOf(['專屬寵物']).join('、')+'。保持指定外貌、毛色、眼鼻、耳朵及體型；四肢與動作符合物種構造。');
+if(visualType())lines.push('視覺品質：構圖清晰、景深與透視合理、材質自然、光源方向一致。未指定的選填項目由外部 AI 按主題設計；不套用與主體無關的人物設定。');
+if(t==='video'){
+const sec=Number(d.seconds),n=Number(d.shots);
+if(Number.isFinite(sec)&&sec>0&&Number.isInteger(n)&&n>0&&n<=100){
+const ms=Math.round(sec*1000),time=x=>String(x/1000);
+const angles=['建立場景與主體','主體動作','細節強調','敘事推進','情緒或商品重點','結尾收束'];
+lines.push(`分鏡時間表：${n} 鏡頭／${sec} 秒。\n`+Array.from({length:n},(_,i)=>`[${time(Math.round(ms*i/n))}–${time(Math.round(ms*(i+1)/n))}s] 鏡頭 ${i+1}：${i===n-1?'結尾收束':angles[i%5]}；依指定故事、鏡頭、拍攝範圍及運鏡補足具體畫面、動作與同步聲音。`).join('\n')+`\n各段總長必須等於 ${sec} 秒。`);
+if(n>1&&/硬切|hard cuts/i.test(val('cuts')))lines.push(`恰好 ${n} 個鏡頭、${n-1} 次硬切，不加轉場。`);
+}
+lines.push('影片連續性：保持角色與已鎖定造型跨鏡頭一致，動作與空間方向連貫；禁止閃爍、臉孔漂移、肢體穿模、物件跳變。逐鏡核對環境音及口型；不得超出指定時長。');
+if(!explicit('audio'))lines.push('聲音：預設自然環境音，不加入背景音樂。');
+}
+if(t==='music'){
+lines.push((instrumental()?'以器樂旋律為核心；':'先以歌詞為核心；')+'一個主情緒及相容輔助情緒，一個主曲風及最多一個輔助曲風。'+(instrumental()?'器樂段落依編曲設計。':'歌詞段落使用 [Intro] [Verse] [Pre-Chorus] [Chorus] [Interlude] [Bridge] [Outro] [Spoken word]。')+'另輸出簡體中文500字以內的自定義指令。製作前三次檢查：'+(instrumental()?'器樂主題與記憶點；':'歌詞押韻與記憶點；')+'曲風人聲情緒樂器節奏特效搭配；標籤、字數、結構及時長。發現問題先修正再檢查；成品完整試聽後針對問題優化。');
+lines.push('音樂搭配：依主題、曲風、情緒、演唱方式與節奏統整旋律、樂器及編曲；明確指定的設定優先。若有衝突先指出，不擅自覆蓋。');
+lines.push('歌曲製作：旋律須具清晰記憶點，副歌易記易唱，主副歌有對比，編曲逐段變化；避免平淡與後段單調。未指定項目交由外部 AI 根據主題完成。');
+if(!explicit('songTitle'))lines.push(instrumental()?'依器樂主題命名。':'依歌曲主題命名。');
+if(instrumental())lines.push('純器樂作品，不加人聲或歌詞。');
+else if(!explicit('lyrics'))lines.push('依主題原創完整歌詞，不複製既有作品。');
+}
+if(t==='social'||t==='business'){
+lines.push(`對外文案語言：${p.language}。標題最多20字，提供五個不重複的相關標籤。${p.fixedTag?'其中必須包含 '+p.fixedTag+'。':''}不得捏造消息、價格、商品規格、優惠或來源；無法確認時清楚標示待查證。`);
+if(t==='business')lines.push('商業內容：優先呈現商品或服務價值、明確行動呼籲及已核實的聯絡資料；不得虛構促銷承諾、評價或認證。');
+}
+lines.push('TRIPLE-PASS QUALITY CONTROL\n第一輪：核對全部需求、輸出規格及參考素材。\n第二輪：檢查角色辨識度、設定一致性、構圖、人體結構或相應內容品質。\n第三輪：檢查禁止事項、時間、遺漏及指令衝突。\n發現問題先修正再重新檢查。確認無誤後製作；不得假稱已檢查。\n成品完成後再比對參考素材、已指定設定及各項品質要求；如無法驗證，明確告知。');
+return lines.join('\n\n');
+}
+function hasFullBodyFraming(text){
+return /全身|full[ -]?body/i.test(text.replace(/(?:禁止|避免|不得|不要|不拍|不含)\s*全身(?:鏡頭|镜头|構圖|构图)?|no\s+full[ -]?body(?:\s+shots?)?/gi,''));
+}
+function validate(){
+const a=[],b=[],c=[],notes=[],t=state.type,d=draft(),lock=parts();
+if(!explicit('subject'))a.push('請填寫創作主題。');
+if(t==='business'&&!explicit('product'))a.push('請填寫商品或服務。');
+if(!explicit('style'))notes.push('未指定風格，依主題設計。');
+if(visualType()){
+if(!ready&&d.references.length)a.push('照片資料庫尚未就緒，不能核對參考照片。');
+else if(d.references.length!==selected().length)a.push('部分參考照片不存在，請重新選取。');
+if(!ratios.includes(val('ratio')))b.push('請選擇有效的輸出比例。');
+if(lock.some(x=>['五官','臉型'].includes(x))&&person()&&!refsOf(faceCats).length)a.push('人物鎖定需要選取人物臉孔或多角度五官參考照片。');
+if(effectiveLock()==='自訂鎖定項目'&&!lock.length)a.push('請選擇至少一項自訂鎖定項目。');
+if(refsOf(faceCats).length>1)notes.push('多張臉孔參考須屬於同一人物，工具無法比對。');
+if(person()&&val('bodyShape')==='保留身材參考比例'&&!refsOf([categories[2]]).length)a.push('請選取身材比例參考照片。');
+if(person()&&lock.includes('身材')&&explicit('bodyShape')&&val('bodyShape')!=='保留身材參考比例')c.push('身材鎖定與新身材設計衝突，請移除其中一項。');
+for(const [part,k] of [['髮型','hair'],['服裝','outfit'],['飾品','accessories'],['姿勢','pose'],['背景','scene']])if(lock.includes(part)&&explicit(k))c.push(part+'已鎖定，請清空新設計欄位或解除鎖定。');
+if(lock.includes('飾品')&&(explicit('earrings')||explicit('necklace')))c.push('飾品已鎖定，請清空新耳環及項鍊設計或解除鎖定。');
+if(/no full.body|禁止全身/i.test(val('camera')+' '+val('rules')+' '+val('subject'))&&hasFullBodyFraming(val('framing')))c.push('禁止全身與全身構圖衝突。');
+if(selected().length)notes.push('外部平台需要依序附上實際照片。');
+}
+if(t==='video'){
+const s=Number(d.seconds),n=Number(d.shots);
+if(!explicit('seconds')||!Number.isFinite(s)||s<0.1||s>3600)a.push('請設定0.1至3600秒的影片長度。');
+if(!explicit('shots')||!Number.isInteger(n)||n<1||n>100)a.push('請選擇1至100的整數分鏡數量。');
+if(s>0&&n>0&&s/n<.1)b.push('每鏡平均不足0.1秒，請增加時長或減少鏡頭。');
+else if(s>0&&n>0&&s/n<.5)notes.push('平均鏡頭不足0.5秒，請確認節奏。');
+if(n>1&&/continuous single shot|單鏡頭/i.test(val('cuts')))c.push('多分鏡與單鏡頭設定衝突。');
+if(/使用指定背景音樂/.test(val('audio'))&&/無背景音樂|不加入背景音樂|no background music/i.test(val('rules')+' '+val('subject')))c.push('背景音樂設定互相衝突。');
+}
+if(t==='music'){
+musicAudit(a,b,c,notes);
+const isInstrumental=instrumental();
+if(val('lyricsMode')==='使用自備歌詞'&&!explicit('lyrics'))a.push('請貼上自備歌詞。');
+if(val('lyricsMode')==='依故事改編'&&!explicit('lyrics')&&!explicit('reference'))a.push('請提供要改編的故事。');
+if(isInstrumental&&explicit('lyrics'))c.push('純音樂設定與歌詞衝突。');
+if(val('voice')==='純音樂'&&val('lyricsMode')==='使用自備歌詞')c.push('純音樂不可同時指定自備歌詞。');
+if(val('lyricsMode')==='純音樂無歌詞'&&explicit('voice')&&val('voice')!=='純音樂')c.push('純音樂無歌詞與演唱方式衝突。');
+}
+if(t==='social'||t==='business'){
+if(explicit('headline')&&Array.from(val('headline')).length>20)c.push('標題超過20字。');
+if(explicit('tags')){
+const tags=val('tags').match(/#[^\s#]+/g)||[];
+if(tags.length!==5||new Set(tags).size!==5)c.push('請輸入五個不重複的 #標籤。');
+if(clean(state.profile.fixedTag)&&!tags.includes(clean(state.profile.fixedTag)))c.push('缺少個人固定標籤。');
+}
+if(!explicit('facts'))notes.push('涉及新聞、產品或價格時，請先提供可查證資料。');
+}
+for(const k of ['hair','outfit','accessories','earrings','necklace']){
+if(visualType()&&explicit(k)&&state.history.some(r=>r.type===t&&clean(r.draft?.subject)!==val('subject')&&clean(r.draft?.[k])===val(k)))notes.push(F[k].label+'與歷史紀錄重複，可考慮更換。');
+}
+return {ok:!(a.length+b.length+c.length),a,b,c,notes};
+}
+function generate(){
+const v=validate();
+const report=[
+['第一輪｜'+qc[state.type][0],v.a],
+['第二輪｜'+qc[state.type][1],v.b],
+['第三輪｜'+qc[state.type][2],v.c]
+].map(([h,x])=>h+'\n'+(x.length?x.join('\n'):'本機規則未發現問題；內容品質仍需人工或外部 AI 驗證')).join('\n\n')+(v.notes.length?'\n\n補充提醒：\n'+v.notes.join('\n'):'')+'\n\n結果：'+(v.ok?'可複製指令；仍需外部 AI 實際檢查。':'發現問題，已禁止複製，請修正後重新生成。');
+state.results[state.type]={signature:signature(),output:build(),report,date:new Date().toISOString(),ok:v.ok};
+const persisted=save();
+showResult();
+if(!persisted)$('resultStatus').textContent+=' 本次結果尚未儲存，請先複製保留。';
+return v.ok;
+} function snapshot(name){
+const r=currentResult();
+return {
+name,
+type:state.type,
+draft:clone(draft()),
+prompt:r?.output||build(),
+report:r?.report||'',
+date:new Date().toISOString()
+};
+}
+function renderRecords(){
+for(const g of ['history','templates']){
+const root=$(g);
+root.replaceChildren();
+if(!state[g].length)root.append(node('p','目前沒有紀錄'));
+state[g].forEach((r,i)=>{
+const row=node('div');
+row.className='record';
+const legacy=!!r.legacy||!known(r.type);
+row.append(node('p',(r.name||'未命名')+'｜'+(names[r.type]||'舊版紀錄（僅供查看）')));
+const apply=button('套用',()=>{
+if(legacy)return;
+if(!confirm('取代該創作中心的目前草稿？'))return;
+if(busy)return;
+const previousType=state.type,previousDrafts=clone(state.drafts),previousResults=clone(state.results);
+state.type=r.type;
+state.drafts[r.type]=clone(r.draft);
+delete state.results[r.type];
+if(!save()){
+state.type=previousType;
+state.drafts=previousDrafts;
+state.results=previousResults;
+return;
+}
+render();
+$('studio').scrollIntoView();
+});
+apply.disabled=legacy;
+if(legacy)apply.title='舊版格式暫不支援直接套用；原始內容仍保留在紀錄及備份中。';
+row.append(apply,
+button('查看原始指令',()=>{
+const box=row.querySelector('pre');
+box.hidden=!box.hidden;
+}),
+button('刪除',()=>{
+if(confirm('刪除此紀錄？')){
+const removed=state[g].splice(i,1)[0];
+if(!save()){
+state[g].splice(i,0,removed);
+return;
+}
+renderRecords();
+}
+},'red'));
+const pre=node('pre',r.prompt||JSON.stringify(r.legacyRaw??r));
+pre.hidden=true;
+row.append(pre);
+root.append(row);
+});
+}
+}
+async function copyText(e){
+if(!e.value)return;
+try{
+await navigator.clipboard.writeText(e.value);
+alert('已複製');
+}catch{
+e.focus();
+e.select();
+e.setSelectionRange(0,e.value.length);
+try{
+if(document.execCommand('copy')){
+alert('已複製');
+return;
+}
+}catch{}
+alert('請手動複製已選取文字');
+}
+}
+const issueMap={
+image:['五官不像','身材比例錯誤','手腳變形','髮型或服裝錯誤','燈光色調不符','構圖不符','文字錯誤'],
+video:['角色漂移','身材或肢體變形','分鏡或時長不符','燈光與運鏡不符','閃爍或穿模','環境音或口型不符'],
+music:['旋律平淡','副歌不洗腦','歌詞不自然','演唱方式不符','後段單調','歌曲長度不符'],
+social:['標題不吸睛','內文太平淡','事實錯誤','標籤不符'],
+business:['商品外觀不符','品牌文字錯誤','優惠或事實錯誤','缺乏行動呼籲','構圖不符']
+};
+const fixes={
+'五官不像':'逐項核對原始臉孔參考的眼距、鼻型、唇形、下顎線；只修正臉部辨識特徵。',
+'身材比例錯誤':'依指定身材設定修正肩頸、軀幹、骨盆、四肢與透視，不拉伸或任意改變體型。',
+'手腳變形':'修復手指、四肢、關節連接及姿勢，避免融合、額外肢體。',
+'角色漂移':'逐鏡核對同一角色的面部與已鎖定特徵，禁止身份漂移。',
+'副歌不洗腦':'重新設計短而明確的旋律動機與重複副歌，保留原主題。',
+'旋律平淡':'重設主副歌音高與節奏對比，建立獨特旋律動機。',
+'後段單調':'加入段落變化、動態層次與有辨識度的結尾。',
+'事實錯誤':'逐項核對使用者提供的來源，刪除未核實陳述。'
+};
+function renderIssues(){
+const r=$('issues');
+r.replaceChildren();
+for(const issue of issueMap[state.type]){
+const l=node('label');
+const e=node('input');
+e.type='checkbox';
+e.value=issue;
+l.append(e,document.createTextNode(issue));
+r.append(l);
+}
+$('repairOutput').value='';
+$('repairExtra').value='';
+}
+function openDB(){
+return new Promise((resolve,reject)=>{
+const q=indexedDB.open(DBNAME,1);
+q.onupgradeneeded=()=>{
+if(!q.result.objectStoreNames.contains('photos'))q.result.createObjectStore('photos',{keyPath:'id'});
+};
+q.onsuccess=()=>resolve(q.result);
+q.onerror=()=>reject(q.error);
+q.onblocked=()=>reject(Error('資料庫被其他頁面占用'));
+});
+}
+function dbAction(mode,action){
+return new Promise((resolve,reject)=>{
+if(!db){
+reject(Error('照片資料庫未開啟'));
+return;
+}
+const tx=db.transaction('photos',mode);
+let r;
+tx.oncomplete=()=>resolve(r?.result);
+tx.onerror=()=>reject(tx.error);
+tx.onabort=()=>reject(tx.error||Error('資料庫交易中止'));
+try{
+r=action(tx.objectStore('photos'));
+}catch(e){
+try{tx.abort();}catch{}
+reject(e);
+}
+});
+}
+function validatePhoto(f){
+if(!f||!/^image\//.test(f.type)||!f.size||f.size>MAX)throw Error('請選擇有效且不超過10MB的圖片');
+}
+function uid(){
+return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
+}
+async function refreshPhotos(){
+photos=await dbAction('readonly',s=>s.getAll());
+urls.forEach(u=>URL.revokeObjectURL(u));
+urls=[];
+const root=$('photoGrid');
+root.replaceChildren();
+if(!photos.length)root.append(node('p','目前沒有照片'));
+for(const p of photos){
+const card=node('div');
+card.className='photo';
+const img=node('img');
+img.src=URL.createObjectURL(p.blob);
+urls.push(img.src);
+img.alt=p.name;
+card.append(img,node('p',p.name+'｜'+p.category),
+button('更換照片',()=>{
+if(busy)return;
+const input=node('input');
+input.type='file';
+input.accept='image/*';
+input.onchange=async()=>{
+try{
+if(!input.files[0]||busy)return;
+validatePhoto(input.files[0]);
+await updatePhotoSafely({...p,blob:input.files[0]});
+await refreshPhotos();
+}catch(e){
+alert(e.message);
+}
+};
+input.click();
+},'blue'),
+button('刪除',async()=>{
+if(busy||!confirm('確定刪除照片？'))return;
+try{
+await deletePhotoSafely(p);
+await refreshPhotos();
+}catch(e){
+alert(e.message);
+}
+},'red'));
+root.append(card);
+}
+renderRefs();
+showResult();
+}
+function updatePhotoSafely(photo){
+return new Promise(async(resolve,reject)=>{
+if(busy||!storageOK){
+reject(Error('目前無法安全修改照片資料'));
+return;
+}
+const previousResults=state.results;
+state.results={};
+if(!save()){
+state.results=previousResults;
+reject(Error('設定儲存失敗，照片未更新'));
+return;
+}
+setBusy(true);
+try{
+await dbAction('readwrite',s=>s.put(photo));
+resolve();
+}catch(e){
+state.results=previousResults;
+if(!save())reject(Error('照片未更新，但設定回復儲存失敗，請先備份'));
+else reject(e);
+}finally{
+setBusy(false);
+}
+});
+}
+async function deletePhotoSafely(p){
+if(busy||!storageOK)throw Error('目前無法安全修改照片資料');
+const previousDrafts=state.drafts,previousResults=state.results;
+state.drafts=clone(previousDrafts);
+for(const d of Object.values(state.drafts))if(Array.isArray(d.references))d.references=d.references.filter(id=>id!==p.id);
+state.results={};
+if(!save()){
+state.drafts=previousDrafts;
+state.results=previousResults;
+throw Error('設定儲存失敗，照片未刪除');
+}
+setBusy(true);
+try{
+await dbAction('readwrite',s=>s.delete(p.id));
+}catch(e){
+state.drafts=previousDrafts;
+state.results=previousResults;
+if(!save())throw Error('照片未刪除，但設定回復儲存失敗，請先備份');
+throw e;
+}finally{
+setBusy(false);
+}
+}
+function dataURL(blob){
+return new Promise((resolve,reject)=>{
+const r=new FileReader();
+r.onload=()=>resolve(r.result);
+r.onerror=()=>reject(r.error);
+r.readAsDataURL(blob);
+});
+}
+function decode(data){
+if(typeof data!=='string'||!/^data:image\/[a-zA-Z0-9.+-]+;base64,/.test(data))throw Error('無效照片資料');
+const [header,raw,...extra]=data.split(',');
+if(extra.length||!raw||raw.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(raw))throw Error('照片 Base64 格式無效');
+if(raw.length>Math.ceil(MAX/3)*4)throw Error('照片過大');
+const b=new Blob([Uint8Array.from(atob(raw),c=>c.charCodeAt(0))],{type:header.slice(5,-7)});
+validatePhoto(b);
+return b;
+} const qc={
+image:['需求與參考圖核對','人物、構圖及視覺品質檢查','禁止事項與輸出規格檢查'],
+video:['影片主題與時長核對','分鏡、連續性及聲音檢查','鏡頭數量與禁止事項檢查'],
+music:['歌曲主題與歌詞核對','曲風、人聲及編曲搭配檢查','結構、時長及格式檢查'],
+social:['文案主題與資料核對','標題、內文及標籤檢查','字數及事實檢查'],
+business:['商品與品牌資料核對','賣點、優惠及文案檢查','聯絡資訊及禁止事項檢查']
+};
 const musicGroups=[
-{g:/流行|Pop|R&B|灵魂|爵士/i,m:/浪漫|甜蜜|悸动|深情|温柔|心动/,t:/摇摆|律动|轻柔|流动/,v:/甜美|女声|男声|气声|和声/,i:/钢琴|吉他|贝斯|鼓|萨克斯|合成器/,e:/回响|延迟|垫底/,r:/爱|恋歌|爵士|R&B/},
+{g:/流行|Pop|R&B|灵魂|爵士/i,m:/浪漫|甜蜜|悸動|深情|温柔|心动/,t:/摇摆|律动|轻柔|流动/,v:/甜美|女声|男声|气声|和声/,i:/钢琴|吉他|贝斯|鼓|萨克斯|合成器/,e:/回响|延迟|垫底/,r:/爱|恋歌|爵士|R&B/},
 {g:/摇滚|搖滾|朋克|重金属/,m:/愤怒|热血|坚定|豪情|励志/,t:/力量|激烈|强烈|快节奏/,v:/嘶吼|烟嗓|粗犷/,i:/电吉他|贝斯|鼓/,e:/Bass|滑音/,r:/摇滚|奋斗|演唱会/},
 {g:/电子|電子|舞曲|DJ|浩室|Techno|House|Trance/i,m:/活力|兴奋|快乐|迷人|超现实/,t:/电子|四拍|俱乐部|快节奏|螺旋/,v:/AI|女声|假声/,i:/合成器|键盘|鼓|贝斯/,e:/合成器|滤波|Bass|延迟/,r:/DJ|电子|舞步|派对/i},
 {g:/国风|古风|民乐|中國風/,m:/敬畏|豪情|史诗|思念|宁静/,t:/民族|流动|柔和/,v:/戏腔|花腔|念白/,i:/古筝|琵琶|二胡|竹笛|唢呐|弦乐/,e:/回响|空灵/,r:/国风|江湖|红颜|山河|禅意/},
-{g:/民谣|民謠|乡村|氛围|后摇|纯音乐/,m:/怀旧|伤感|孤独|治愈|宁静|放松|释怀/,t:/缓慢|轻柔|柔和|慵懒/,v:/清澈|沉稳|气声/,i:/木吉他|民谣吉他|口琴|手鼓|钢琴|弦乐/,e:/空灵|回响|环境|垫底/,r:/民谣|往事|治愈|乡愁|休闲/}];
+{g:/民谣|民謠|乡村|氛围|后摇|纯音乐/,m:/怀旧|伤感|孤独|治愈|宁静|放松|释怀/,t:/缓慢|轻柔|柔和|慵懒/,v:/清澈|沉稳|气声/,i:/木吉他|民谣吉他|口琴|手鼓|钢琴|弦乐/,e:/空灵|回响|环境|垫底/,r:/民谣|往事|治愈|乡愁|休闲/}
+];
 const badPairs=[['探戈','中文Grime'],['Bossa Nova','朋克'],['恰恰','陷阱说唱'],['阿卡贝拉','重金属'],['器乐','说唱'],['氛围音乐','恶搞风'],['实验音乐','古典'],['交响乐','中文Grime'],['歌剧流行','蒸汽波']];
-function musicRecommendations(k){const map={mood:'m',subMood:'m',tempo:'t',voice:'v',instruments:'i',effects:'e',recipe:'r',genre:'g',subGenre:'g'}, prop=map[k];if(!prop)return [];const g=val('genre'),m=val('mood'),subject=val('subject')+' '+val('lyrics');let groups=musicGroups.filter(x=>x.g.test(g)||x.m.test(m));if(!groups.length){if(/失恋|失戀|离别|離別|思念/.test(subject))groups=[musicGroups[4]];else if(/告白|爱情|愛情/.test(subject))groups=[musicGroups[0]];}return (F[k].choices||[]).filter(x=>groups.some(y=>y[prop].test(x)));}
-function musicAudit(a,b,c,notes){const g=val('genre'),sub=val('subGenre'),m=val('mood'),voice=val('voice'),custom=val('customMusic');const chosen=x=>x&&x!==AUTO;for(const k of ['genre','subGenre','mood','recipe'])if(chosen(val(k))&&val(k).split(/\n|[+＋、]/).filter(Boolean).length>1)b.push(F[k].label+'只可選一項。');if(chosen(sub)&&g===sub)b.push('主副曲風不可重複。');if(badPairs.some(([x,y])=>(g===x&&sub===y)||(g===y&&sub===x)))b.push('主副曲風存在明顯搭配衝突，請更換。');if(/快乐|活力|甜蜜/.test(m)&&/沮丧|愤怒|恐惧/.test(val('subMood'))||/伤感|沮丧/.test(m)&&/快乐|兴奋/.test(val('subMood')))b.push('主副情緒方向衝突，請調整。');if(/纯音乐|純音樂/.test(g+' '+voice+' '+val('lyricsMode'))&&chosen(voice)&&!/纯音乐|純音樂/.test(voice))b.push('純音樂不可指定演唱人聲。');if(g==='阿卡贝拉'&&chosen(val('instruments')))b.push('阿卡貝拉不應指定樂器伴奏。');if(chosen(custom)&&Array.from(custom).length>500)c.push('自定義指令超過500字。');if(chosen(custom)&&/[體聲樂風詞編節與讓這個製無後應選擇]/.test(custom.replace(/曲|奏/g,'')))c.push('自定義指令含常見繁體字，請改用簡體中文。');if(chosen(val('lyrics'))&&/【(?:主歌|副歌|前奏|桥段|尾声)】|［[^］]+］/.test(val('lyrics')))a.push('歌詞結構請改用英文半形方括號及英文段落名稱。');for(const k of ['recipe','voice','instruments','tempo','effects']){const rec=musicRecommendations(k);if(rec.length&&chosen(val(k))&&!val(k).split('\n').some(x=>rec.includes(x)))notes.push(F[k].label+'可考慮：'+rec.slice(0,5).join('、')+'（非強制）');}notes.push('押韻、故事連貫、旋律記憶點與實際聽感仍需人工或外部AI確認。');}
-
-function musicChoices(k, choices){
- if(state.type!=='music')return choices;
- const instrumental=(val('voice')==='純音樂'||val('genre')==='纯音乐'||val('lyricsMode')==='純音樂無歌詞');
- const theme=val('subject')+' '+val('genre');
- const dance=/電子舞曲|Techno|House|Trance|EDM/i.test(theme);
- const duet=val('voice')==='男女對唱';
- const recommended=musicRecommendations(k);return [...choices].sort((a,b)=>Number(recommended.includes(b))-Number(recommended.includes(a))).filter(x=>{
- if(instrumental&&/男女呼應|男女聲|人聲清晰|短句反覆副歌|節奏口號|完整歌詞|改編歌詞/.test(x))return false;
- if(!duet&&explicit('voice')&&/男女呼應|男女聲/.test(x))return false;
- if(k==='structure'&&!dance&&explicit('genre')&&/Final Drop/.test(x))return false;
- return true;
- });
+function musicAudit(a,b,c,notes){
+const g=val('genre'),sub=val('subGenre'),m=val('mood'),voice=val('voice'),custom=val('customMusic');
+const chosen=x=>x&&x!==AUTO;
+for(const k of ['genre','subGenre','mood','subMood','recipe']){
+if(chosen(val(k))&&val(k).split(/\n|[+＋、]/).filter(Boolean).length>1)b.push(F[k].label+'只可選一項。');
 }
-function refreshMusicChoices(){if(state.type!=='music')return;for(const k of fields('music')){const el=$('preset_'+k);if(!el)continue;options(el,[...(!noAuto.has(k)?[AUTO]:[]),...musicChoices(k,F[k].choices)],multi.has(k)?'選擇並加入（可多選）':'選擇預設或自行輸入');}}
-function renderFields(){const root=$('fields');root.replaceChildren();const advanced=draft().mode==='advanced';$('mode').value=advanced?'advanced':'basic';const more=node('details');more.className='advanced';more.open=advanced;more.append(node('summary','更多專業設定（全部可自訂；音樂推薦選項優先排列）'));for(const k of fields(state.type)){const f=F[k],wrap=node('div');wrap.className='field';const l=node('label',f.label+(['subject','product','seconds','shots'].includes(k)?'（必填）':''));l.htmlFor='field_'+k;wrap.append(l);if(f.hint)wrap.append(node('small',f.hint));const e=node('textarea');e.id='field_'+k;e.value=val(k);e.placeholder=f.hint||'可直接輸入自己的要求';e.rows=2;e.oninput=()=>{update(k,e.value);if(['subject','genre','subGenre','mood','subMood','voice','lyricsMode','recipe','lyrics'].includes(k))refreshMusicChoices();};if(f.choices.length||!noAuto.has(k)){const s=node('select');s.id='preset_'+k;s.setAttribute('aria-label',f.label+'預設');options(s,[...(!noAuto.has(k)?[AUTO]:[]),...musicChoices(k,f.choices)],multi.has(k)?'選擇並加入（可多選）':'選擇預設或自行輸入');s.onchange=()=>{if(!s.value)return;let v=s.value;if(multi.has(k)&&v!==AUTO){const prev=e.value===AUTO?[]:e.value.split('\n').filter(Boolean);v=[...new Set([...prev,v])].join('\n');}e.value=v;update(k,v);s.value='';if(['subject','genre','subGenre','mood','subMood','voice','lyricsMode','recipe','lyrics'].includes(k))refreshMusicChoices();};wrap.append(s);}wrap.append(e);if(f.basic||advanced)root.append(wrap);else more.append(wrap);}if(!advanced)root.append(more);}
-function renderRefs(){const r=$('referenceList');r.replaceChildren();if(!ready){r.append(node('p','照片資料庫尚未就緒'));return;}if(!photos.length)r.append(node('p','可先在下方圖庫加入照片'));for(const p of photos){const active=draft().references.includes(p.id);r.append(button((active?'已選｜':'選取｜')+p.name,()=>{const d=draft();d.references=active?d.references.filter(id=>id!==p.id):[...d.references,p.id];invalidate();save();renderRefs();},active?'purple':'gray'));}selected().forEach((p,i)=>r.append(node('p',`@Image${i+1}：${p.name}｜${p.category}`)));}
-function renderPlatforms(){const r=$('platformLinks');r.replaceChildren();for(const [name,url] of platforms[state.type]){const a=node('a',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='link blue';r.append(a);}}
-function render(){ $('type').value=state.type;$('visualTools').hidden=!visualType();renderFields();renderRefs();renderPlatforms();renderRecords();showResult();renderIssues();}
-function styleValues(){return Object.fromEntries(['style','lighting','camera','framing','skin','motion','cuts','audio'].filter(k=>explicit(k)&&fields(state.type).includes(k)).map(k=>[k,val(k)]));}
-function applyStyle(s){for(const [k,v] of Object.entries(s))if(fields(state.type).includes(k))draft()[k]=v;invalidate();save();renderFields();}
-function addRule(text,prefix){draft().rules=[...val('rules').split('\n').filter(x=>x&&!x.startsWith(prefix)),text].join('\n');invalidate();save();renderFields();}
-function build(){const d=draft(),t=state.type,p=state.profile,lock=parts(),lines=['CREATIVE PRODUCTION BRIEF','創作類型：'+names[t]];for(const k of fields(t)){if(['lock','lockParts'].includes(k)||!val(k))continue;if(t==='music'&&k==='lyrics'&&((val('voice')==='純音樂'||val('genre')==='纯音乐'||val('lyricsMode')==='純音樂無歌詞')))continue;let v=val(k);let expanded=v.split('\n').map(x=>expansions[x]||'').filter(Boolean);lines.push(F[k].label+'：\n'+v+(expanded.length?'\n'+expanded.join('\n'):''));}
-if(p.preferences)lines.push('個人創作偏好：\n'+p.preferences+'\n不得覆蓋本次明確指定的設定。');
-if(visualType()&&selected().length){const role={ '專屬人物臉孔':'人物五官及辨識特徵','多角度五官參考':'同一人物的多角度臉部構造；不得混合不同人物','身材比例參考':'身形與人體比例','專屬寵物':'寵物外貌、毛色及體型','服裝造型參考':'服裝及指定造型','姿勢動作參考':'姿勢及動作','場景環境參考':'場景及環境','商品參考':'商品外觀及已確認的細節','其他參考':'僅依使用者明確指示採用'};lines.push('參考圖片對應：\n'+selected().map((r,i)=>`@Image${i+1}：${r.name}｜${r.category}｜${role[r.category]||'指定參考用途'}`).join('\n')+'\n按上述順序附加實際照片。若平台不支援代號，請明確描述每張照片。不得混用各照片用途。');}
-if(visualType()&&person()){let ref=refsOf(faceCats);if(lock.length){lines.push('角色鎖定：\n'+(ref.length?ref.join('、')+' 為指定人物參考。':'依使用者提供的角色描述。')+'\n鎖定項目：'+lock.join('、')+'。保持辨識度，不任意美化或改變已鎖定特徵。'+(lock.includes('五官')?' 精確維持眼距、眉眼、鼻型、唇形及面部構造。':'')+(lock.includes('臉型')?' 維持顴骨、下顎線、臉部輪廓及比例。':''));}if(ref.length&&!lock.includes('身材')&&!refsOf([categories[2]]).length)lines.push('人物參考照只提供臉孔資料，不得以臉部近照推斷或複製原照片身材。依本次身材設定設計。');if(ref.length&&val('rules').includes('專屬人物規範'))lines.push('專屬人物規範對應：'+ref.join('、')+'。');const free=[['髮型','hair'],['服裝','outfit'],['飾品','accessories'],['姿勢','pose'],['背景','scene']].filter(([part,k])=>!lock.includes(part)&&!explicit(k)&&!(part==='髮型'&&lock.includes('髮色')));if(free.length)lines.push('本次重新設計（不得僅複製臉孔參考照片的造型）：'+free.map(x=>x[0]).join('、')+'。');lines.push('人體品質：肩頸、脊椎、骨盆、四肢比例及關節角度自然；手指數量與連接正確；避免拉伸、融合、重複肢體、扭曲透視、過度磨皮。服裝貼合合理，不穿模。以實際要求為準，不擅自改變角色。');}
-if(visualType()&&refsOf(['專屬寵物']).length)lines.push('寵物角色對應：'+refsOf(['專屬寵物']).join('、')+'。保持指定外貌、毛色、眼鼻、耳朵及體型；四肢與動作符合物種構造。');
-if(visualType())lines.push('視覺品質：構圖清晰、景深與透視合理、材質自然、光源方向一致。未指定的選填項目由外部 AI 按主題設計；不套用與主體無關的人物設定。');
-if(t==='video'){const sec=Number(d.seconds),n=Number(d.shots);if(Number.isFinite(sec)&&sec>0&&Number.isInteger(n)&&n>0&&n<=100){const ms=Math.round(sec*1000),time=x=>(x/1000).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');const angles=['建立場景與主體','主體動作','細節強調','敘事推進','情緒或商品重點','結尾收束'];lines.push(`分鏡時間表：${n} 鏡頭／${sec} 秒。\n`+Array.from({length:n},(_,i)=>`[${time(Math.round(ms*i/n))}–${time(Math.round(ms*(i+1)/n))}s] 鏡頭 ${i+1}：${i===n-1?'結尾收束':angles[i%5]}；依指定故事、鏡頭、拍攝範圍及運鏡補足具體畫面、動作與同步聲音。`).join('\n')+`\n各段總長必須等於 ${sec} 秒。`);if(/硬切|hard cuts/i.test(val('cuts')))lines.push(`恰好 ${n} 個鏡頭、${n-1} 次硬切，不加轉場。`);}lines.push('影片連續性：保持角色與已鎖定造型跨鏡頭一致，動作與空間方向連貫；禁止閃爍、臉孔漂移、肢體穿模、物件跳變。逐鏡核對環境音及口型；不得超出指定時長。');if(!explicit('audio'))lines.push('聲音：預設自然環境音，不加入背景音樂。');}
-if(t==='music'){lines.push('先以歌詞為核心；一個主情緒及相容輔助情緒，一個主曲風及最多一個輔助曲風。歌詞段落使用 [Intro] [Verse] [Pre-Chorus] [Chorus] [Interlude] [Bridge] [Outro] [Spoken word]。另輸出簡體中文500字以內的自定義指令。製作前三次檢查：歌詞押韻與記憶點；曲風人聲情緒樂器節奏特效搭配；標籤、字數、結構及時長。發現問題先修正再檢查；成品完整試聽後針對問題優化。');lines.push('音樂搭配：依主題、曲風、情緒、演唱方式與節奏統整旋律、樂器及編曲；明確指定的設定優先。若有衝突先指出，不擅自覆蓋。');lines.push('歌曲製作：旋律須具清晰記憶點，副歌易記易唱，主副歌有對比，編曲逐段變化；避免平淡與後段單調。未指定項目交由外部 AI 根據主題完成。');if(!explicit('songTitle'))lines.push('依歌曲主題命名。');if((val('voice')==='純音樂'||val('genre')==='纯音乐'||val('lyricsMode')==='純音樂無歌詞'))lines.push('純器樂作品，不加人聲或歌詞。');else if(!explicit('lyrics'))lines.push('依主題原創完整歌詞，不複製既有作品。');}
-if(t==='social'||t==='business'){lines.push(`對外文案語言：${p.language}。標題最多20字，提供五個不重複的相關標籤。${p.fixedTag?'其中必須包含 '+p.fixedTag+'。':''}不得捏造消息、價格、商品規格、優惠或來源；無法確認時清楚標示待查證。`);if(t==='business')lines.push('商業內容：優先呈現商品價值、明確行動呼籲及已核實的聯絡資料；不得虛構促銷承諾、評價或認證。');}
-lines.push('TRIPLE-PASS QUALITY CONTROL\n第一輪：核對全部需求、輸出規格及參考素材。\n第二輪：檢查角色辨識度、設定一致性、構圖、人體結構或相應內容品質。\n第三輪：檢查禁止事項、時間、遺漏及指令衝突。\n發現問題先修正再重新檢查。確認無誤後製作；不得假稱已檢查。\n成品完成後再比對參考素材、已指定設定及各項品質要求；如無法驗證，明確告知。');return lines.join('\n\n');}
-function validate(){const a=[],b=[],c=[],notes=[],t=state.type,d=draft(),lock=parts();if(!explicit('subject'))a.push('請填寫創作主題。');if(t==='business'&&!explicit('product'))a.push('請填寫商品或服務。');if(!explicit('style'))notes.push('未指定風格，依主題設計。');if(visualType()){if(!ready&&d.references.length)a.push('照片資料庫尚未就緒，不能核對參考照片。');else if(d.references.length!==selected().length)a.push('部分參考照片不存在，請重新選取。');if(!/^[1-9]\d*:[1-9]\d*$/.test(val('ratio')))b.push('請選擇有效的輸出比例。');if(lock.length&&!refsOf(faceCats).length)a.push('人物鎖定需要選取人物臉孔或多角度五官參考照片。');if(effectiveLock()==='自訂鎖定項目'&&!lock.length)a.push('請選擇至少一項自訂鎖定項目。');if(refsOf(faceCats).length>1)notes.push('多張臉孔參考須屬於同一人物，工具無法比對。');if(val('bodyShape')==='保留身材參考比例'&&!refsOf([categories[2]]).length)a.push('請選取身材比例參考照片。');if(lock.includes('身材')&&explicit('bodyShape')&&val('bodyShape')!=='保留身材參考比例')c.push('身材鎖定與新身材設計衝突，請移除其中一項。');for(const [part,k] of [['髮型','hair'],['服裝','outfit'],['飾品','accessories'],['姿勢','pose'],['背景','scene']])if(lock.includes(part)&&explicit(k))c.push(part+'已鎖定，請清空新設計欄位或解除鎖定。');if(/no full.body|禁止全身/i.test(val('camera')+' '+val('rules'))&&val('framing')==='全身')c.push('禁止全身與全身構圖衝突。');if(selected().length)notes.push('外部平台需要依序附上實際照片。');}
-if(t==='video'){const s=Number(d.seconds),n=Number(d.shots);if(!explicit('seconds')||!Number.isFinite(s)||s<0.1||s>3600)a.push('請設定0.1至3600秒的影片長度。');if(!explicit('shots')||!Number.isInteger(n)||n<1||n>100)a.push('請選擇1至100的整數分鏡數量。');if(s>0&&n>0&&s/n<.1)b.push('每鏡平均不足0.1秒，請增加時長或減少鏡頭。');else if(s>0&&n>0&&s/n<.5)notes.push('平均鏡頭不足0.5秒，請確認節奏。');if(n>1&&/continuous single shot|單鏡頭/i.test(val('cuts')))c.push('多分鏡與單鏡頭設定衝突。');if(/使用指定背景音樂/.test(val('audio'))&&/無背景音樂|no background music/i.test(val('rules')))c.push('背景音樂設定互相衝突。');}
-if(t==='music'){musicAudit(a,b,c,notes);const instrumental=(val('voice')==='純音樂'||val('genre')==='纯音乐'||val('lyricsMode')==='純音樂無歌詞');if(val('lyricsMode')==='使用自備歌詞'&&!explicit('lyrics'))a.push('請貼上自備歌詞。');if(val('lyricsMode')==='依故事改編'&&!explicit('lyrics')&&!explicit('reference'))a.push('請提供要改編的故事。');if(instrumental&&explicit('lyrics'))c.push('純音樂設定與歌詞衝突。');if(val('voice')==='純音樂'&&val('lyricsMode')==='使用自備歌詞')c.push('純音樂不可同時指定自備歌詞。');if(val('lyricsMode')==='純音樂無歌詞'&&explicit('voice')&&val('voice')!=='純音樂')c.push('純音樂無歌詞與演唱方式衝突。');}
-if(t==='social'||t==='business'){if(explicit('headline')&&Array.from(val('headline')).length>20)c.push('標題超過20字。');if(explicit('tags')){const tags=val('tags').match(/#[^\s#]+/g)||[];if(tags.length!==5||new Set(tags).size!==5)c.push('請輸入五個不重複的 #標籤。');if(clean(state.profile.fixedTag)&&!tags.includes(clean(state.profile.fixedTag)))c.push('缺少個人固定標籤。');}if(!explicit('facts'))notes.push('涉及新聞、產品或價格時，請先提供可查證資料。');}
-for(const k of ['hair','outfit','accessories'])if(visualType()&&explicit(k)&&state.history.some(r=>r.type===t&&clean(r.draft.subject)!==val('subject')&&clean(r.draft[k])===val(k)))notes.push(F[k].label+'與歷史紀錄重複，可考慮更換。');return {ok:!(a.length+b.length+c.length),a,b,c,notes};}
-function generate(){const v=validate(),report=[[state.type==='music'?'第一輪｜歌詞與需求':'第一輪｜需求完整性',v.a],[state.type==='music'?'第二輪｜音樂搭配':'第二輪｜規格與設定',v.b],[state.type==='music'?'第三輪｜整體製作設定':'第三輪｜禁止事項與衝突',v.c]].map(([h,x])=>h+'\n'+(x.length?x.join('\n'):'未發現目前規則可偵測的問題')).join('\n\n')+(v.notes.length?'\n\n補充提醒：\n'+v.notes.join('\n'):'')+'\n\n結果：'+(v.ok?'可複製指令；仍需外部 AI 實際檢查。':'發現問題，已禁止複製，請修正後重新生成。');state.results[state.type]={signature:signature(),output:build(),report,date:new Date().toISOString(),ok:v.ok};save();showResult();return v.ok;}
-function snapshot(name){const r=currentResult();return {name,type:state.type,draft:clone(draft()),prompt:r?.output||build(),report:r?.report||'',date:new Date().toISOString()};}
-function renderRecords(){for(const g of ['history','templates']){const root=$(g);root.replaceChildren();if(!state[g].length)root.append(node('p','目前沒有紀錄'));state[g].forEach((r,i)=>{const row=node('div');row.className='record';row.append(node('p',r.name+'｜'+names[r.type]),button('套用',()=>{if(!confirm('取代該創作中心的目前草稿？'))return;state.type=r.type;state.drafts[r.type]=clone(r.draft);delete state.results[r.type];save();render();$('studio').scrollIntoView();}),button('查看原始指令',()=>{const box=row.querySelector('pre');box.hidden=!box.hidden;}),button('刪除',()=>{if(confirm('刪除此紀錄？')){state[g].splice(i,1);save();renderRecords();}},'red'));const pre=node('pre',r.prompt);pre.hidden=true;row.append(pre);root.append(row);});}}
-async function copyText(e){if(!e.value)return;try{await navigator.clipboard.writeText(e.value);alert('已複製');}catch{e.focus();e.select();e.setSelectionRange(0,e.value.length);try{if(document.execCommand('copy')){alert('已複製');return;}}catch{}alert('請手動複製已選取文字');}}
-const issueMap={image:['五官不像','身材比例錯誤','手腳變形','髮型或服裝錯誤','燈光色調不符','構圖不符','文字錯誤'],video:['角色漂移','身材或肢體變形','分鏡或時長不符','燈光與運鏡不符','閃爍或穿模','環境音或口型不符'],music:['旋律平淡','副歌不洗腦','歌詞不自然','演唱方式不符','後段單調','歌曲長度不符'],social:['標題不吸睛','內文太平淡','事實錯誤','標籤不符'],business:['商品外觀不符','品牌文字錯誤','優惠或事實錯誤','缺乏行動呼籲','構圖不符']};
-const fixes={'五官不像':'逐項核對原始臉孔參考的眼距、鼻型、唇形、下顎線；只修正臉部辨識特徵。','身材比例錯誤':'依指定身材設定修正肩頸、軀幹、骨盆、四肢與透視，不拉伸或任意改變體型。','手腳變形':'修復手指、四肢、關節連接及姿勢，避免融合、額外肢體。','角色漂移':'逐鏡核對同一角色的面部與已鎖定特徵，禁止身份漂移。','副歌不洗腦':'重新設計短而明確的旋律動機與重複副歌，保留原主題。','旋律平淡':'重設主副歌音高與節奏對比，建立獨特旋律動機。','後段單調':'加入段落變化、動態層次與有辨識度的結尾。','事實錯誤':'逐項核對使用者提供的來源，刪除未核實陳述。'};
-function renderIssues(){const r=$('issues');r.replaceChildren();for(const issue of issueMap[state.type]){const l=node('label');const e=node('input');e.type='checkbox';e.value=issue;l.append(e,document.createTextNode(issue));r.append(l);}$('repairOutput').value='';$('repairExtra').value='';}
-function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DBNAME,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('photos'))q.result.createObjectStore('photos',{keyPath:'id'});};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);q.onblocked=()=>reject(Error('資料庫被其他頁面占用'));});}
-function dbAction(mode,action){return new Promise((resolve,reject)=>{if(!db){reject(Error('照片資料庫未開啟'));return;}const tx=db.transaction('photos',mode);let r;tx.oncomplete=()=>resolve(r?.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('資料庫交易中止'));try{r=action(tx.objectStore('photos'));}catch(e){tx.abort();reject(e);}});}
-function validatePhoto(f){if(!f||!/^image\//.test(f.type)||!f.size||f.size>MAX)throw Error('請選擇有效且不超過10MB的圖片');}
-function uid(){return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);}
-async function refreshPhotos(){photos=await dbAction('readonly',s=>s.getAll());urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const root=$('photoGrid');root.replaceChildren();if(!photos.length)root.append(node('p','目前沒有照片'));for(const p of photos){const card=node('div');card.className='photo';const img=node('img');img.src=URL.createObjectURL(p.blob);urls.push(img.src);img.alt=p.name;card.append(img,node('p',p.name+'｜'+p.category),button('更換照片',()=>{if(busy)return;const input=node('input');input.type='file';input.accept='image/*';input.onchange=async()=>{try{if(!input.files[0]||busy)return;validatePhoto(input.files[0]);await dbAction('readwrite',s=>s.put({...p,blob:input.files[0]}));state.results={};save();await refreshPhotos();}catch(e){alert(e.message);}};input.click();},'blue'),button('刪除',async()=>{if(busy||!confirm('確定刪除照片？'))return;try{await dbAction('readwrite',s=>s.delete(p.id));for(const d of Object.values(state.drafts))if(Array.isArray(d.references))d.references=d.references.filter(id=>id!==p.id);state.results={};save();await refreshPhotos();}catch(e){alert(e.message);}},'red'));root.append(card);}renderRefs();showResult();}
-function dataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});}
-function decode(data){if(typeof data!=='string'||!/^data:image\/[a-zA-Z0-9.+-]+;base64,/.test(data))throw Error('無效照片資料');const [header,raw]=data.split(',');if(raw.length>Math.ceil(MAX/3)*4)throw Error('照片過大');const b=new Blob([Uint8Array.from(atob(raw),c=>c.charCodeAt(0))],{type:header.slice(5,-7)});validatePhoto(b);return b;}
-function setBusy(v){busy=v;for(const id of ['addPhoto','backup','restore'])$(id).disabled=v;}
-$('backup').onclick=async()=>{if(busy)return;setBusy(true);try{if(!storageOK)throw Error('原始設定讀取失敗，不能匯出不完整資料');const all=await dbAction('readonly',s=>s.getAll());const photoData=await Promise.all(all.map(async p=>({id:p.id,name:p.name,category:p.category,data:await dataURL(p.blob)})));const payload={format:'AI-Creative-Toolkit-Public',version:VERSION,state:clone(state),photos:photoData};const url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));const a=node('a');a.href=url;a.download='AI-Creative-Toolkit-Public-Backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('backupStatus').textContent='備份已產生，請確認下載。';}catch(e){$('backupStatus').textContent='備份失敗：'+e.message;}finally{setBusy(false);}};
-$('restore').onchange=async()=>{const file=$('restore').files[0];if(!file||busy)return;setBusy(true);let previousRaw=null,wrote=false,committed=false;try{const data=JSON.parse(await file.text());if(data.format!=='AI-Creative-Toolkit-Public'||!Array.isArray(data.photos))throw Error('備份格式不符');const next=normalize(data.state),seen=new Set(),incoming=data.photos.map(p=>{if(!obj(p)||!clean(p.id)||seen.has(p.id))throw Error('照片 ID 無效或重複');seen.add(p.id);return {id:clean(p.id),name:clean(p.name),category:clean(p.category),blob:decode(p.data)};});if(!db)throw Error('照片資料庫未開啟');if(!confirm('還原會取代目前設定與照片，確定繼續？'))return;previousRaw=localStorage.getItem(KEY);localStorage.setItem(KEY,JSON.stringify(next));wrote=true;await dbAction('readwrite',s=>{s.clear();incoming.forEach(p=>s.put(p));});committed=true;state=next;storageOK=true;await refreshPhotos();renderProfile();render();$('backupStatus').textContent='備份已還原。';}catch(e){if(wrote&&!committed){try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw);}catch{storageOK=false;$('backupStatus').textContent='還原失敗且無法回復原設定，請保留備份。';return;}}$('backupStatus').textContent=(committed?'資料已寫入，但畫面更新失敗，請重新整理：':'還原失敗：')+e.message;}finally{$('restore').value='';setBusy(false);}};
-$('type').onchange=()=>{state.type=$('type').value;save();render();};$('mode').onchange=()=>{draft().mode=$('mode').value;invalidate();save();renderFields();};$('applyPackage').onclick=()=>{const p=packages[$('package').value];if(p)applyStyle(p);};$('rememberStyle').onclick=()=>{state.savedStyle=styleValues();save();alert('已記住攝影風格');};$('reuseStyle').onclick=()=>{if(!Object.keys(state.savedStyle).length){alert('尚未記住風格');return;}applyStyle(state.savedStyle);};
-$('saveProfile').onclick=()=>{for(const k of Object.keys(defaults))state.profile[k]=clean($(k).value);state.results={};if(save())alert('個人設定已儲存');showResult();};
-$('applyPerson').onclick=()=>{const p=state.profile;if(!p.personName){alert('請先儲存專屬人物設定');return;}draft().subjectKind='人物';draft().lock='僅鎖定五官與臉型';addRule('專屬人物規範：'+p.personName+'。'+p.personRules,'專屬人物規範：');};$('applyPet').onclick=()=>{const p=state.profile;if(!p.petName){alert('請先儲存專屬寵物設定');return;}draft().subjectKind='寵物';addRule('專屬寵物規範：'+p.petName+'。'+p.petRules,'專屬寵物規範：');};$('applyLock').onclick=()=>{draft().subjectKind='人物';draft().lock='完整造型鎖定';invalidate();save();renderFields();};
-$('addPhoto').onclick=async()=>{if(busy)return;try{const file=$('photoFile').files[0];validatePhoto(file);await dbAction('readwrite',s=>s.put({id:uid(),name:clean($('photoName').value)||file.name,category:$('photoCategory').value,blob:file}));$('photoFile').value='';$('photoName').value='';$('photoStatus').textContent='照片已加入本機圖庫';await refreshPhotos();}catch(e){$('photoStatus').textContent=e.message;}};
-$('generate').onclick=$('check').onclick=()=>{generate();$('result').scrollIntoView();};$('copy').onclick=()=>{if(generate())copyText($('output'));};$('saveHistory').onclick=()=>{if(!generate())return;const r=snapshot(val('subject')||'未命名');const i=state.history.findIndex(x=>x.prompt===r.prompt);if(i<0)state.history.unshift(r);else state.history[i]=r;save();renderRecords();};$('saveTemplate').onclick=()=>{const name=clean($('templateName').value);if(!name){alert('請輸入模板名稱');return;}state.templates.unshift(snapshot(name));$('templateName').value='';save();renderRecords();};$('reset').onclick=()=>{if(confirm('清空目前草稿？照片及紀錄不受影響。')){delete state.drafts[state.type];delete state.results[state.type];save();render();}};
-$('repair').onclick=()=>{const issues=[...$('issues').querySelectorAll('input:checked')].map(e=>e.value),extra=clean($('repairExtra').value);if(!issues.length&&!extra){alert('請選擇問題或輸入修正需求');return;} $('repairOutput').value='成品修正指令\n請附上原成品及原始參考素材。僅修正下列問題，不任意重做已正確的元素。\n'+issues.map(x=>x+'：'+(fixes[x]||'依原始指令逐項核對並修正此問題，保留其他正確設定。')).join('\n')+'\n'+extra+'\n\n原始創作要求：\n'+build()+'\n\n修正後再逐項核對，無法驗證的地方須明確說明。';};$('copyRepair').onclick=()=>copyText($('repairOutput'));
-async function init(){load();for(const [k,v] of Object.entries(names))$('type').add(new Option(v,k));options($('package'),Object.keys(packages),'選擇攝影風格組合');options($('photoCategory'),categories);renderProfile();render();try{db=await openDB();ready=true;await refreshPhotos();$('photoStatus').textContent='本機照片資料庫已就緒';}catch(e){ready=false;$('photoStatus').textContent='照片資料庫無法使用：'+e.message;}if(storageOK)save();}init().catch(e=>{$('status').textContent='初始化失敗：'+e.message;});
-})();</script></body></html>
+if(chosen(sub)&&g===sub)b.push('主副曲風不可重複。');
+if(chosen(val('subMood'))&&m===val('subMood'))b.push('主副情緒不可重複。');
+if(badPairs.some(([x,y])=>(g===x&&sub===y)||(g===y&&sub===x)))b.push('主副曲風存在明顯搭配衝突，請更換。');
+if(/快乐|活力|甜蜜/.test(m)&&/沮丧|愤怒|恐惧/.test(val('subMood'))||/伤感|沮丧/.test(m)&&/快乐|兴奋/.test(val('subMood')))b.push('主副情緒方向衝突，請調整。');
+if(/纯音乐|純音樂/.test(g+' '+voice+' '+val('lyricsMode'))&&chosen(voice)&&!/纯音乐|純音樂/.test(voice))b.push('純音樂不可指定演唱人聲。');
+if(g==='阿卡贝拉'&&chosen(val('instruments')))b.push('阿卡貝拉不應指定樂器伴奏。');
+if(chosen(custom)&&Array.from(custom).length>500)c.push('自定義指令超過500字。');
+if(chosen(custom)&&/[體聲樂風詞編節與讓這個製無後應選擇]/.test(custom))notes.push('自定義指令含常見繁體字，請改用簡體中文。');
+if(chosen(val('lyrics'))&&/【(?:主歌|副歌|前奏|桥段|尾声)】|［[^］]+］/.test(val('lyrics')))a.push('歌詞結構請改用英文半形方括號及英文段落名稱。');
+for(const k of ['recipe','voice','instruments','tempo','effects']){
+const rec=musicRecommendations(k);
+if(rec.length&&chosen(val(k))&&!val(k).split('\n').some(x=>rec.includes(x)))notes.push(F[k].label+'可考慮：'+rec.slice(0,5).join('、')+'（非強制）');
+}
+notes.push('押韻、故事連貫、旋律記憶點與實際聽感仍需人工或外部AI確認。');
+}
+function setBusy(v){
+if(v===busy)return;
+busy=v;
+if(v){
+for(const e of document.querySelectorAll('button,input,select,textarea')){
+busyControls.set(e,e.disabled);
+e.disabled=true;
+}
+}else{
+for(const [e,disabled] of busyControls)e.disabled=disabled;
+busyControls.clear();
+showResult();
+}
+}
+$('restore').onchange=async()=>{
+const file=$('restore').files[0];
+if(!file||busy)return;
+setBusy(true);
+let previousRaw=null,wrote=false,committed=false;
+try{
+const data=JSON.parse(await file.text());
+if(data.format!=='AI-Creative-Toolkit-Public'||!Array.isArray(data.photos))throw Error('備份格式不符');
+if(!obj(data.state)||!obj(data.state.profile)||!obj(data.state.drafts)||!Array.isArray(data.state.templates)||!Array.isArray(data.state.history))throw Error('備份缺少必要設定');
+if(data.photoCount!==undefined&&data.photoCount!==data.photos.length)throw Error('備份照片數量不符');
+const next=normalize(data.state),seen=new Set();
+const incoming=data.photos.map(p=>{
+if(!obj(p)||!clean(p.id)||seen.has(clean(p.id)))throw Error('照片 ID 無效或重複');
+seen.add(clean(p.id));
+return {id:clean(p.id),name:clean(p.name),category:clean(p.category),blob:decode(p.data)};
+});
+if(!db)throw Error('照片資料庫未開啟');
+if(incoming.some(p=>!categories.includes(p.category)))throw Error('備份照片用途無效');
+if(!/^1\.\d{1,3}\.\d{1,3}$/.test(String(data.version))||String(data.version).split('.').map(Number).reduce((a,b)=>a*1000+b,0)>1004006)throw Error('不支援的備份版本');
+if(next.templates.length!==data.state.templates.length||next.history.length!==data.state.history.length)throw Error('備份紀錄格式不完整，已停止還原');
+if(!confirm('備份版本：'+data.version+'；照片 '+incoming.length+' 張；模板 '+next.templates.length+' 筆；歷史 '+next.history.length+' 筆。還原將取代目前資料，確定繼續？'))return;
+previousRaw=localStorage.getItem(KEY);
+localStorage.setItem(KEY,JSON.stringify(next));
+wrote=true;
+await dbAction('readwrite',s=>{
+s.clear();
+incoming.forEach(p=>s.put(p));
+});
+committed=true;
+state=next;
+storageOK=true;
+await refreshPhotos();
+renderProfile();
+render();
+$('backupStatus').textContent='備份已還原。';
+}catch(e){
+if(wrote&&!committed){
+try{
+if(previousRaw===null)localStorage.removeItem(KEY);
+else localStorage.setItem(KEY,previousRaw);
+}catch{
+storageOK=false;
+$('backupStatus').textContent='還原失敗且無法回復原設定，請保留備份。';
+return;
+}
+}
+$('backupStatus').textContent=(committed?'資料已寫入，但畫面更新失敗，請重新整理：':'還原失敗：')+e.message;
+}finally{
+$('restore').value='';
+setBusy(false);
+}
+};
+$('type').onchange=()=>{
+const previous=state.type;
+if(busy){$('type').value=previous;return;}
+state.type=$('type').value;
+if(!save()){state.type=previous;$('type').value=previous;return;}
+render();
+};
+$('mode').onchange=()=>{
+const d=draft(),previous=d.mode;
+if(busy){$('mode').value=previous;return;}
+d.mode=$('mode').value;
+if(!save()){d.mode=previous;$('mode').value=previous;return;}
+renderFields();
+};
+$('applyPackage').onclick=()=>{
+const p=packages[$('package').value];
+if(p)applyStyle(p);
+};
+$('rememberStyle').onclick=()=>{
+if(busy)return;
+const previous=state.savedStyle;
+state.savedStyle=styleValues();
+if(!save()){state.savedStyle=previous;return;}
+alert('已記住攝影風格');
+};
+$('reuseStyle').onclick=()=>{
+if(!Object.keys(state.savedStyle).length){alert('尚未記住風格');return;}
+applyStyle(state.savedStyle);
+};
+$('saveProfile').onclick=()=>{
+if(busy)return;
+const previousProfile=state.profile,previousResults=state.results;
+state.profile={...previousProfile};
+for(const k of Object.keys(defaults))state.profile[k]=clean($(k).value);
+state.results={};
+if(!save()){
+state.profile=previousProfile;
+state.results=previousResults;
+alert('個人設定未儲存，原設定已保留；輸入內容仍可重試。');
+return;
+}
+alert('個人設定已儲存');
+showResult();
+};
+$('applyPerson').onclick=()=>{
+const p=state.profile;
+if(!p.personName){alert('請先儲存專屬人物設定');return;}
+draft().subjectKind='人物';
+draft().lock='僅鎖定五官與臉型';
+addRule('專屬人物規範：'+p.personName+'。'+p.personRules,'專屬人物規範：');
+};
+$('applyPet').onclick=()=>{
+const p=state.profile;
+if(!p.petName){alert('請先儲存專屬寵物設定');return;}
+draft().subjectKind='寵物';
+addRule('專屬寵物規範：'+p.petName+'。'+p.petRules,'專屬寵物規範：');
+};
+$('applyLock').onclick=()=>{
+draft().subjectKind='人物';
+draft().lock='完整造型鎖定';
+invalidate();
+save();
+renderFields();
+};
+$('addPhoto').onclick=async()=>{
+if(busy)return;
+try{
+const file=$('photoFile').files[0];
+validatePhoto(file);
+if(!categories.includes($('photoCategory').value))throw Error('請選擇有效照片用途');
+setBusy(true);
+await dbAction('readwrite',s=>s.put({id:uid(),name:clean($('photoName').value)||file.name,category:$('photoCategory').value,blob:file}));
+$('photoFile').value='';
+$('photoName').value='';
+$('photoStatus').textContent='照片已加入本機圖庫';
+setBusy(false);
+await refreshPhotos();
+}catch(e){
+$('photoStatus').textContent=e.message;
+}finally{
+setBusy(false);
+}
+};
+$('generate').onclick=$('check').onclick=()=>{
+if(generate())$('result').scrollIntoView();
+};
+$('copy').onclick=()=>copyText($('output'));
+$('copyRepair').onclick=()=>copyText($('repairOutput'));
+$('saveHistory').onclick=()=>{
+if(busy)return;
+const r=currentResult();
+if(!r?.ok){alert('請先生成並通過檢查');return;}
+const item=snapshot('創作紀錄 '+new Date().toLocaleString());
+state.history.unshift(item);
+if(!save()){
+state.history.shift();
+alert('儲存失敗');
+return;
+}
+renderRecords();
+alert('已儲存創作紀錄');
+};
+$('saveTemplate').onclick=()=>{
+if(busy)return;
+const name=clean($('templateName').value);
+if(!name){alert('請輸入模板名稱');return;}
+const item=snapshot(name);
+state.templates.unshift(item);
+if(!save()){
+state.templates.shift();
+alert('儲存失敗');
+return;
+}
+$('templateName').value='';
+renderRecords();
+alert('模板已儲存');
+};
+$('repair').onclick=()=>{
+const checked=[...$('issues').querySelectorAll('input:checked')].map(e=>e.value);
+if(!checked.length&&!clean($('repairExtra').value)){
+alert('請選擇問題或輸入補充內容');
+return;
+}
+const fixesText=checked.map(x=>'• '+x+'：'+(fixes[x]||'針對此問題修正，保留其餘正確部分。')).join('\n');
+$('repairOutput').value='請依照原始參考素材及已確認的設定，修正以下成品問題。\n\n'+fixesText+'\n\n補充要求：'+clean($('repairExtra').value)+'\n\n只修正上述問題，不要任意改變其他已正確的內容。完成後逐項比對原始參考素材。';
+};
+$('backup').onclick=async()=>{
+if(busy||!db)return;
+setBusy(true);
+try{
+await refreshPhotos();
+const exportPhotos=await Promise.all(photos.map(async p=>({
+id:p.id,
+name:p.name,
+category:p.category,
+data:await dataURL(p.blob)
+})));
+const payload={
+format:'AI-Creative-Toolkit-Public',
+version:VERSION,
+createdAt:new Date().toISOString(),
+photoCount:exportPhotos.length,
+state,
+photos:exportPhotos
+};
+const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=node('a');
+a.href=url;
+a.download='AI-Creative-Toolkit-v1.4.6-backup.json';
+document.body.append(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('backupStatus').textContent='備份檔案已匯出。';
+}catch(e){
+$('backupStatus').textContent='備份失敗：'+e.message;
+}finally{
+setBusy(false);
+}
+};
+$('reset').onclick=()=>{
+if(busy||!confirm('清空目前創作中心的草稿？歷史紀錄及圖庫不會刪除。'))return;
+const old=draft(),previous=clone(old);
+state.drafts[state.type]={ratio:state.profile.defaultRatio||'9:16',references:[],mode:old.mode||'basic'};
+delete state.results[state.type];
+if(!save()){
+state.drafts[state.type]=previous;
+return;
+}
+render();
+};
+function init(){
+load();
+options($('type'),Object.entries(names).map(([k,v])=>({value:k,label:v})).map(x=>x.label),'');
+$('type').replaceChildren(...Object.entries(names).map(([k,v])=>new Option(v,k)));
+options($('package'),Object.keys(packages),'選擇專業攝影風格');
+options($('photoCategory'),categories,'選擇照片用途');
+renderProfile();
+for(const k of Object.keys(defaults)){
+$(k).value=state.profile[k]??'';
+}
+$('type').value=state.type;
+$('package').value=Object.keys(packages)[0];
+render();
+openDB().then(async database=>{
+db=database;
+await refreshPhotos();
+ready=true;
+renderRefs();
+}).catch(e=>{
+ready=false;
+$('photoStatus').textContent='照片資料庫無法開啟：'+e.message;
+renderRefs();
+});
+}
+init();
+})();
+</script></body></html>

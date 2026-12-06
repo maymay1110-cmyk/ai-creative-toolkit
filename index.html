@@ -1,428 +1,883 @@
-pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-family:inherit}
-small{color:#8b949e}
-#status,#saveStatus{margin-top:12px;color:#58a6ff;line-height:1.6}
-.pass{color:#3fb950}
-.warning{color:#d29922}
-.error{color:#f85149}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>AI 智慧創作工具箱 v1.4.2</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #0d1117;
+  color: #ffffff;
+  color-scheme: dark;
+}
+body {
+  background: #0d1117;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0 auto;
+  padding: 16px;
+  max-width: 850px;
+}
+h1 {
+  color: #58a6ff;
+  font-size: 26px;
+}
+h2 {
+  color: #e6edf3;
+  font-size: 19px;
+}
+section {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  color: #e6edf3;
+}
+textarea, select, input {
+  display: block;
+  width: 100%;
+  background: #0d1117;
+  color: #ffffff;
+  border: 1px solid #484f58;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 7px 0;
+  font-size: 16px;
+}
+textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+button {
+  background: #238636;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 15px;
+  margin: 5px 3px 5px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.blue {
+  background: #1f6feb;
+}
+.purple {
+  background: #8957e5;
+}
+.red {
+  background: #b62324;
+}
+.gray {
+  background: #30363d;
+}
+small {
+  color: #aab5c1;
+}
+a {
+  color: #58a6ff;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+#output {
+  min-height: 320px;
+}
+#status {
+  color: #3fb950;
+}
+.record {
+  padding: 12px 0;
+  border-bottom: 1px solid #30363d;
+}
 </style>
 </head>
-<body>
-<main>
 
-<h1>AI Creative Toolkit</h1>
-<p>AI 智慧創作工具箱</p>
-<small>Creative Workflow · Quality Control · v1.2</small>
+<body style="background:#0d1117;color:#ffffff;">
 
-<section class="panel">
-<h2>快速創作預設</h2>
+<h1>AI 智慧創作工具箱</h1>
+<p>v1.4.2 專業創作工作站</p>
+<p id="status">系統初始化中</p>
 
-<button type="button" id="modelBtn" class="purple">
-套用我的專屬模特
-</button>
+<section>
+<h2>01｜選擇創作中心</h2>
 
-<button type="button" id="petBtn" class="purple">
-套用 Miu Miu 專屬設定
-</button>
-
-<button type="button" id="rulesBtn" class="gray">
-加入固定創作規則
-</button>
-
-<div id="saveStatus" role="status" aria-live="polite">
-正在初始化自動儲存
-</div>
-</section>
-
-<section class="panel">
-<h2>創作指令產生器</h2>
-
-<label for="type">創作類型</label>
 <select id="type">
-<option>AI 圖片製作</option>
-<option>電影級影片製作</option>
-<option>AI 音樂創作</option>
-<option>商業廣告設計</option>
-<option>社群新聞海報</option>
+<option value="image">AI 圖片製作</option>
+<option value="video">電影級影片製作</option>
+<option value="music">AI 音樂創作</option>
+<option value="social">社群新聞海報</option>
+<option value="business">商業廣告設計</option>
 </select>
 
-<label for="subject">創作主題</label>
-<textarea id="subject" placeholder="輸入創作主題"></textarea>
+<div id="fields"></div>
 
-<label for="reference">參考素材與人物設定</label>
-<textarea id="reference" placeholder="人物五官、參考圖片及角色設定"></textarea>
+<div id="visualTools">
+<h2>專屬角色</h2>
+<button class="purple" id="model">我的專屬模特</button>
+<button class="purple" id="pet">Miu Miu</button>
+<button class="purple" id="lock">完整造型鎖定</button>
 
-<label for="style">視覺或音樂風格</label>
-<textarea id="style" placeholder="輸入創作風格"></textarea>
-
-<label for="ratio">輸出比例或規格</label>
-<select id="ratio">
-<option>9:16</option>
-<option>16:9</option>
-<option>1:1</option>
-<option>4:5</option>
-<option>3:2</option>
-<option>不適用</option>
-</select>
-
-<label for="rules">特殊要求與禁止事項</label>
-<textarea id="rules" placeholder="輸入特殊要求"></textarea>
-
-<button type="button" id="generateBtn">
-產生創作指令
-</button>
-
-<button type="button" id="checkBtn" class="blue">
-執行三階段欄位檢查
-</button>
-
-<button type="button" id="resetBtn" class="red">
-清空所有創作資料
-</button>
-
-<div id="status" role="status" aria-live="polite">
-等待操作
+<h2>專業參考圖庫</h2>
+<a href="https://github.com/anhao/ai-pose-gallery-zh"
+target="_blank" rel="noopener">
+開啟人物姿勢、服裝及人像圖庫
+</a>
 </div>
+
+<p>
+<button id="generate">產生完整指令</button>
+<button class="blue" id="check">三階段檢查</button>
+<button class="red" id="reset">清空草稿</button>
+</p>
 </section>
 
-<section class="panel" id="outputPanel">
-<h2>完整創作指令</h2>
-<pre id="output">尚未產生指令</pre>
-<button type="button" id="copyBtn">
-複製完整指令
-</button>
+<section>
+<h2>02｜完整創作指令</h2>
+<textarea id="output" readonly></textarea>
+<button id="copy">複製完整指令</button>
+<button class="blue" id="save">儲存創作紀錄</button>
+<pre id="report"></pre>
 </section>
 
-<section class="panel" id="reportPanel">
-<h2>品質檢查報告</h2>
-<pre id="report" aria-live="polite">尚未執行檢查</pre>
+<section>
+<h2>03｜自訂創作模板</h2>
+<input id="templateName" placeholder="輸入模板名稱">
+<button class="purple" id="saveTemplate">儲存模板</button>
+<div id="templates"></div>
 </section>
 
-<footer>
-<small>AI Creative Toolkit · MIT License · v1.2</small>
-</footer>
+<section>
+<h2>04｜創作歷史紀錄</h2>
+<div id="history"></div>
+</section>
 
-</main>
+<section>
+<h2>05｜資料備份</h2>
+<button class="gray" id="backup">匯出備份</button>
+<label>還原備份</label>
+<input type="file" id="restore" accept=".json">
+<small>資料儲存在目前瀏覽器，不會自動同步到其他裝置。</small>
+</section>
+
+<p>AI Creative Toolkit v1.4.2</p>
 
 <script>
-(function(){
+(function () {
+
 "use strict";
 
-const STORAGE_KEY="aiCreativeToolkit_v12";
-const fields=["type","subject","reference","style","ratio","rules"];
-
-function get(id){
-return document.getElementById(id);
+function el(id) {
+  return document.getElementById(id);
 }
 
-function val(id){
-return get(id).value.trim();
-}
+var KEY = "aiCreativeToolkit_v142";
 
-function status(message){
-get("status").textContent=message;
-}
+var names = {
+  image: "AI 圖片製作",
+  video: "電影級影片製作",
+  music: "AI 音樂創作",
+  social: "社群新聞海報",
+  business: "商業廣告設計"
+};
 
-function scrollToPanel(id){
-get(id).scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-}
-
-function save(){
-try{
-const data={};
-fields.forEach(function(id){
-data[id]=get(id).value;
-});
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-get("saveStatus").textContent="✓ 已自動儲存 "+new Date().toLocaleTimeString("zh-TW");
-}catch(error){
-get("saveStatus").textContent="⚠ 自動儲存失敗："+error.message;
-}
-}
-
-function restore(){
-try{
-const raw=localStorage.getItem(STORAGE_KEY);
-
-if(!raw){
-get("saveStatus").textContent="✓ 自動儲存功能已啟用";
-return;
-}
-
-const data=JSON.parse(raw);
-
-fields.forEach(function(id){
-if(typeof data[id]==="string"){
-get(id).value=data[id];
-}
-});
-
-get("saveStatus").textContent="✓ 已恢復上次創作資料";
-
-}catch(error){
-get("saveStatus").textContent="⚠ 無法恢復資料："+error.message;
-}
-}
-
-function invalidate(){
-get("output").textContent="欄位已修改，請重新產生指令。";
-get("report").textContent="欄位已修改，請重新執行檢查。";
-get("report").className="";
-status("等待重新檢查");
-}
-
-function appendUnique(id,text){
-const old=val(id);
-if(!old.includes(text)){
-get(id).value=old?old+"\n\n"+text:text;
-}
-}
-
-function applyModel(){
-appendUnique("reference",[
-"使用我的專屬模特參考圖片作為唯一人物臉孔依據。",
-"嚴格保留原始臉型、五官比例、辨識特徵及自然膚色。",
-"維持自然修長的國際時尚模特身材。",
-"參考圖片僅用於人物身份與五官，不得直接複製原始髮型、服裝及飾品。",
-"每次創作重新設計髮型、服裝、耳環、項鍊及整體造型。"
-].join("\n"));
-
-invalidate();
-save();
-status("✓ 已加入專屬模特設定");
-}
-
-function applyPet(){
-appendUnique("reference",[
-"使用 Miu Miu 專屬寵物參考圖片。",
-"保持原始臉孔、杏色捲毛、圓形深色眼睛、小黑鼻及小巧體型。",
-"禁止任意更換狗狗品種、毛色、臉孔及身材比例。",
-"保持自然動物解剖結構與角色一致性。"
-].join("\n"));
-
-invalidate();
-save();
-status("✓ 已加入 Miu Miu 專屬設定");
-}
-
-function applyRules(){
-let rules;
-
-if(val("type")==="AI 音樂創作"){
-rules=[
-"旋律必須具有鮮明特色及記憶點。",
-"避免平淡、過度重複且缺乏變化的編曲。",
-"檢查歌詞、旋律方向、節奏及歌曲結構是否一致。"
-];
-}else{
-rules=[
-"保持角色一致性及自然身體比例。",
-"禁止肢體變形、過度磨皮及不自然的五官。",
-"人物造型應符合主題，避免直接重複參考圖片的髮型及飾品。",
-"確保場景、構圖、光影及輸出規格一致。"
+var common = [
+  ["subject", "創作主題"],
+  ["reference", "參考素材"],
+  ["style", "創作風格"]
 ];
 
-if(val("type")==="電影級影片製作"){
-rules.push("除非另有指定，禁止背景音樂，保留自然環境音。");
-}
-}
+var visual = [
+  ["hair", "髮型設計"],
+  ["outfit", "服裝設計"],
+  ["accessories", "耳環、項鍊及飾品"],
+  ["pose", "人物姿勢"],
+  ["scene", "場景設定"],
+  ["lighting", "專業燈光"],
+  ["camera", "攝影鏡頭與構圖"],
+  ["ratio", "輸出比例"]
+];
 
-appendUnique("rules",rules.join("\n"));
-invalidate();
-save();
-status("✓ 已加入固定創作規則");
-}
+var video = [
+  ["seconds", "影片秒數"],
+  ["shots", "分鏡數量"],
+  ["motion", "專業運鏡"],
+  ["dialogue", "台詞"],
+  ["audio", "環境音及背景音樂"],
+  ["cuts", "剪輯及轉場"]
+];
 
-function generate(){
-const prompt=[
-"CREATIVE PRODUCTION BRIEF",
-"創作類型："+val("type"),
-"創作主題："+val("subject"),
-"參考素材："+val("reference"),
-"創作風格："+val("style"),
-"輸出規格："+val("ratio"),
-"特殊要求："+val("rules"),
-"",
-"TRIPLE-PASS QUALITY CONTROL",
-"第一輪：逐項檢查所有創作需求是否完整。",
-"第二輪：檢查參考素材、創作風格、構圖、內容及輸出規格是否一致。",
-"第三輪：檢查禁止事項、遺漏、錯誤及指令衝突。",
-"任何一輪發現問題，必須修正後重新執行三輪檢查。",
-"禁止未經實際檢查便宣告通過。",
-"三輪確認無誤後才可開始製作。"
-].join("\n");
+var music = [
+  ["genre", "音樂曲風"],
+  ["voice", "演唱方式"],
+  ["mood", "歌曲情緒"],
+  ["tempo", "節奏及 BPM"],
+  ["lyrics", "完整歌詞"],
+  ["hook", "洗腦記憶點"],
+  ["structure", "歌曲結構"],
+  ["melody", "旋律方向"],
+  ["instruments", "樂器配置"],
+  ["arrangement", "編曲設計"],
+  ["duration", "歌曲長度"],
+  ["extra", "專業補充指令"]
+];
 
-get("output").textContent=prompt;
-return prompt;
-}
+var social = [
+  ["audience", "目標受眾"],
+  ["facts", "已確認事實及來源"],
+  ["headline", "吸睛標題"],
+  ["body", "貼文內文方向"],
+  ["tags", "五個標籤"]
+];
 
-function runCheck(){
-status("正在執行三階段欄位檢查……");
+var presets = {
+  ratio: [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5",
+    "3:2"
+  ],
+  hair: [
+    "高馬尾",
+    "法式編髮",
+    "低髮髻",
+    "復古波浪捲髮",
+    "俐落短髮",
+    "半扎公主頭",
+    "側邊編髮",
+    "濕髮造型",
+    "自然蓬鬆直髮"
+  ],
+  outfit: [
+    "國際精品時尚",
+    "高級訂製晚禮服",
+    "街頭休閒",
+    "法式優雅",
+    "精緻運動風",
+    "現代簡約",
+    "復古時尚"
+  ],
+  accessories: [
+    "珍珠耳環及細鍊",
+    "銀色幾何耳飾",
+    "精緻水晶耳飾",
+    "金色極簡飾品",
+    "不配戴飾品"
+  ],
+  pose: [
+    "自然行走，視線離開鏡頭",
+    "自然倚靠，雙手放鬆",
+    "輕微轉肩回眸",
+    "自然坐姿",
+    "側身凝視遠方",
+    "面對鏡頭自然微笑"
+  ],
+  lighting: [
+    "Cool-toned dreamy Douyin high-key lighting, crisp photorealism, clean whites and subtle blue highlights. No yellow tint.",
+    "Soft directional window light, natural shadows, neutral white balance.",
+    "Warm cinematic soft key light, natural skin texture.",
+    "Soft studio lighting, controlled shadows.",
+    "Natural golden-hour sunlight, soft rim lighting.",
+    "Cool cinematic night lighting."
+  ],
+  camera: [
+    "Cinematic paparazzi street-fashion framing, waist-up, medium close-up and extreme close-up. Heavy blurred foreground obstructions. Candid gaze away from camera.",
+    "85mm portrait lens, shallow depth of field.",
+    "35mm environmental portrait.",
+    "50mm natural perspective.",
+    "Extreme close-up with realistic details.",
+    "Wide-angle environmental composition."
+  ],
+  motion: [
+    "OTS, low-angle, high-angle, profile, macro ECU, whip-pan, crash zoom, fast orbit.",
+    "Slow cinematic dolly-in.",
+    "Smooth tracking shot.",
+    "Natural handheld documentary movement.",
+    "Slow orbit around subject."
+  ],
+  audio: [
+    "No background music. Natural environmental ambience only.",
+    "Natural environmental ambience and dialogue.",
+    "Background music as explicitly specified."
+  ],
+  cuts: [
+    "Hard cuts only. No transitions.",
+    "Continuous single shot.",
+    "Natural cinematic editing."
+  ]
+};
 
-try{
-generate();
+var MODEL = "使用我的專屬模特作為唯一人物臉孔參考。嚴格保留原始五官、臉型、辨識特徵及自然膚色。維持自然修長的國際時尚模特身材。每次重新設計髮型、服裝、耳環及項鍊，不直接複製原始造型。";
 
-const first=[];
-const second=[];
-const third=[];
+var PET = "使用 Miu Miu 專屬寵物參考圖片。保持原始臉孔、杏色捲毛、深色圓眼、小黑鼻及小巧體型。禁止任意改變品種、毛色及身體比例。";
 
-if(!val("type")){
-first.push("缺少創作類型");
-}
+var LOCK = "使用 @Image1 作為唯一人物參考。保留原始五官、膚色、髮型、服裝、飾品及身材比例，不重新設計。";
 
-if(!val("subject")){
-first.push("缺少創作主題");
-}
+var state = {
+  type: "image",
+  drafts: {},
+  history: [],
+  templates: []
+};
 
-if(!val("style")){
-first.push("缺少創作風格");
-}
+function valid(data) {
+  if (!data || !names[data.type] ||
+      !data.drafts ||
+      typeof data.drafts !== "object" ||
+      !Array.isArray(data.history) ||
+      !Array.isArray(data.templates)) {
+    return false;
+  }
 
-if(!val("reference")){
-second.push("尚未填寫參考素材或無參考說明");
-}
-
-if(!val("ratio")){
-second.push("缺少輸出規格");
-}
-
-if(val("ratio")==="不適用" &&
-val("type")!=="AI 音樂創作"){
-second.push("請確認輸出比例");
-}
-
-if(!val("rules")){
-third.push("尚未填寫特殊要求與禁止事項");
-}
-
-const total=first.length+second.length+third.length;
-
-get("report").textContent=[
-"第一輪｜基本需求檢查",
-first.length?"⚠ "+first.join("、"):"✓ 基本欄位完整",
-"",
-"第二輪｜參考素材與規格檢查",
-second.length?"⚠ "+second.join("、"):"✓ 參考與規格欄位完整",
-"",
-"第三輪｜特殊限制檢查",
-third.length?"⚠ "+third.join("、"):"✓ 限制欄位完整",
-"",
-total===0?"結果：三階段欄位檢查通過。":"結果：發現 "+total+" 項待補充問題。",
-"",
-"檢查時間："+new Date().toLocaleString("zh-TW"),
-"",
-"注意：本工具僅執行欄位完整性及基本規格檢查。真正的語意、人物一致性及指令衝突審查，仍須由人工或 AI 執行。"
-].join("\n");
-
-get("report").className=total===0?"pass":"warning";
-
-status(total===0?
-"✓ 三階段欄位檢查完成":
-"⚠ 請查看待補充項目");
-
-save();
-scrollToPanel("reportPanel");
-
-}catch(error){
-get("report").textContent="檢查失敗："+error.message;
-get("report").className="error";
-status("檢查發生錯誤："+error.message);
-alert("檢查發生錯誤："+error.message);
-}
-}
-
-async function copyPrompt(){
-const prompt=generate();
-
-try{
-if(navigator.clipboard &&
-navigator.clipboard.writeText){
-await navigator.clipboard.writeText(prompt);
-}else{
-const temp=document.createElement("textarea");
-temp.value=prompt;
-document.body.appendChild(temp);
-temp.select();
-temp.setSelectionRange(0,temp.value.length);
-const copied=document.execCommand("copy");
-temp.remove();
-
-if(!copied){
-throw new Error("複製失敗");
-}
-}
-
-status("✓ 完整指令已複製");
-alert("完整指令已複製");
-
-}catch(error){
-alert("無法自動複製，請長按指令文字手動複製。");
-scrollToPanel("outputPanel");
-}
-}
-
-function resetAll(){
-if(!confirm("確定清空所有創作資料及本機儲存紀錄？")){
-return;
-}
-
-fields.forEach(function(id){
-if(get(id).tagName==="SELECT"){
-get(id).selectedIndex=0;
-}else{
-get(id).value="";
-}
-});
-
-get("output").textContent="尚未產生指令";
-get("report").textContent="尚未執行檢查";
-get("report").className="";
-
-try{
-localStorage.removeItem(STORAGE_KEY);
-get("saveStatus").textContent="✓ 已清空創作資料";
-}catch(error){
-get("saveStatus").textContent="⚠ 無法清除本機紀錄";
+  return data.history.concat(data.templates).every(function (r) {
+    return r && names[r.type] &&
+      typeof r.name === "string" &&
+      r.draft && typeof r.draft === "object";
+  });
 }
 
-status("等待新的創作");
+function migrateType(type) {
+  var keys = Object.keys(names);
+  for (var i = 0; i < keys.length; i++) {
+    if (names[keys[i]] === type || keys[i] === type) {
+      return keys[i];
+    }
+  }
+  return "image";
 }
 
-get("modelBtn").addEventListener("click",applyModel);
-get("petBtn").addEventListener("click",applyPet);
-get("rulesBtn").addEventListener("click",applyRules);
-get("checkBtn").addEventListener("click",runCheck);
-get("copyBtn").addEventListener("click",copyPrompt);
-get("resetBtn").addEventListener("click",resetAll);
+function load() {
+  try {
+    var data = JSON.parse(localStorage.getItem(KEY) || "null");
 
-get("generateBtn").addEventListener("click",function(){
-try{
-generate();
-save();
-status("✓ 創作指令已產生");
-scrollToPanel("outputPanel");
-}catch(error){
-alert("指令產生失敗："+error.message);
+    if (valid(data)) {
+      state = data;
+      return;
+    }
+
+    var old = JSON.parse(
+      localStorage.getItem("aiCreativeToolkit_v13") || "null"
+    );
+
+    if (old && old.drafts) {
+      state.type = migrateType(old.type);
+
+      Object.keys(old.drafts).forEach(function (k) {
+        state.drafts[migrateType(k)] = old.drafts[k];
+      });
+
+      ["history", "templates"].forEach(function (group) {
+        if (Array.isArray(old[group])) {
+          state[group] = old[group].filter(function (r) {
+            return r && r.draft;
+          }).map(function (r) {
+            return {
+              name: String(r.name || "未命名"),
+              type: migrateType(r.type),
+              draft: r.draft,
+              prompt: String(r.prompt || "")
+            };
+          });
+        }
+      });
+      return;
+    }
+
+    var v12 = JSON.parse(
+      localStorage.getItem("aiCreativeToolkit_v12") || "null"
+    );
+
+    if (v12 && typeof v12 === "object") {
+      state.type = migrateType(v12.type);
+      state.drafts[state.type] = v12;
+    }
+
+  } catch (error) {
+    el("status").textContent = "舊資料讀取失敗";
+  }
 }
-});
 
-fields.forEach(function(id){
-get(id).addEventListener("input",function(){
-invalidate();
-save();
-});
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    el("status").textContent = "● 系統正常｜本機資料已儲存";
+  } catch (error) {
+    el("status").textContent = "本機儲存失敗，請備份資料";
+  }
+}
 
-get(id).addEventListener("change",function(){
-invalidate();
-save();
-});
-});
+function draft() {
+  if (!state.drafts[state.type]) {
+    state.drafts[state.type] = {};
+  }
+  return state.drafts[state.type];
+}
 
-restore();
-status("✓ 系統初始化完成，可以開始操作");
+function getFields() {
+  var list = common.slice();
+
+  if (state.type === "image") {
+    list = list.concat(visual);
+  }
+
+  if (state.type === "video") {
+    list = list.concat(visual, video);
+  }
+
+  if (state.type === "music") {
+    list = list.concat(music);
+  }
+
+  if (state.type === "social" || state.type === "business") {
+    list = list.concat(social, visual);
+  }
+
+  list.push(["rules", "特殊要求及禁止事項"]);
+
+  return list;
+}
+
+function invalidate() {
+  el("output").value = "";
+  el("report").textContent = "";
+}
+
+function render() {
+  el("type").value = state.type;
+  el("fields").innerHTML = "";
+  el("visualTools").style.display =
+    state.type === "music" ? "none" : "block";
+
+  getFields().forEach(function (field) {
+
+    var key = field[0];
+    var label = document.createElement("label");
+    label.textContent = field[1];
+
+    var input = document.createElement("textarea");
+    input.id = "field_" + key;
+    input.value = draft()[key] || "";
+
+    input.oninput = function () {
+      draft()[key] = input.value;
+      invalidate();
+      save();
+    };
+
+    label.appendChild(input);
+
+    if (presets[key]) {
+
+      var select = document.createElement("select");
+      select.add(new Option("選擇專業預設", ""));
+
+      presets[key].forEach(function (value) {
+        select.add(new Option(value, value));
+      });
+
+      select.onchange = function () {
+        if (select.value) {
+          input.value = select.value;
+          input.oninput();
+          select.value = "";
+        }
+      };
+
+      label.appendChild(select);
+    }
+
+    el("fields").appendChild(label);
+  });
+
+  invalidate();
+  renderRecords();
+}
+
+function addRule(rule, removePrefix) {
+  var input = el("field_rules");
+  if (!input) return;
+
+  var lines = input.value.split("\n").filter(function (line) {
+    return line &&
+      (!removePrefix || line.indexOf(removePrefix) !== 0);
+  });
+
+  if (lines.indexOf(rule) === -1) {
+    lines.push(rule);
+  }
+
+  input.value = lines.join("\n");
+  input.oninput();
+}
+
+function build() {
+  var d = draft();
+
+  var text = "CREATIVE PRODUCTION BRIEF\n\n";
+  text += "創作類型：" + names[state.type] + "\n\n";
+
+  getFields().forEach(function (field) {
+    var value = String(d[field[0]] || "").trim();
+
+    if (value) {
+      text += field[1] + "：\n" + value + "\n\n";
+    }
+  });
+
+  text += "固定製作要求：\n";
+
+  if (state.type === "music") {
+    text += "旋律具有鮮明特色、感染力及洗腦記憶點。歌詞精簡押韻，避免平淡旋律及單調編曲。\n";
+  } else {
+    text += "保持角色一致性、自然五官及正確身體比例。避免肢體變形、過度磨皮及不自然表情。\n";
+  }
+
+  if (state.type === "video" && !d.audio) {
+    text += "禁止背景音樂，保留自然環境音。\n";
+  }
+
+  if (state.type === "social" || state.type === "business") {
+    text += "標題不超過20字，對外文案使用簡體中文，五個標籤包含 #AI腦動大開創作交流社。不得捏造事實。\n";
+  }
+
+  text += "\nTRIPLE-PASS QUALITY CONTROL\n";
+  text += "第一輪：逐項核對所有創作需求是否完整。\n";
+  text += "第二輪：檢查參考素材、角色、造型、風格、構圖、燈光及輸出規格是否一致。\n";
+  text += "第三輪：檢查禁止事項、遺漏、錯誤及指令衝突。\n";
+  text += "任何一輪發現問題，必須修正後重新執行三輪檢查。\n";
+  text += "禁止未經實際檢查便宣告通過。\n";
+  text += "三輪確認無誤後才可以開始製作。";
+
+  return text;
+}
+
+function generate() {
+  el("output").value = build();
+  return el("output").value;
+}
+
+function check() {
+
+  generate();
+
+  var d = draft();
+  var a = [];
+  var b = [];
+  var c = [];
+
+  if (!String(d.subject || "").trim()) {
+    a.push("缺少創作主題");
+  }
+
+  if (!String(d.style || "").trim()) {
+    a.push("缺少創作風格");
+  }
+
+  if (state.type !== "music" &&
+      !/^[1-9]\d*:[1-9]\d*$/.test(String(d.ratio || "").trim())) {
+    b.push("請確認輸出比例");
+  }
+
+  if (state.type === "video") {
+
+    if (!(Number(d.seconds) > 0)) {
+      b.push("請填寫正確影片秒數");
+    }
+
+    if (!(Number(d.shots) > 0 &&
+          Number(d.shots) % 1 === 0)) {
+      b.push("分鏡數量必須為正整數");
+    }
+
+    if (Number(d.seconds) > 0 &&
+        Number(d.shots) > 0 &&
+        Number(d.seconds) / Number(d.shots) < 0.5) {
+      b.push("平均鏡頭不足0.5秒，請確認節奏");
+    }
+  }
+
+  var rules = String(d.rules || "");
+
+  if (rules.indexOf("不重新設計") !== -1 &&
+      rules.indexOf("重新設計髮型") !== -1) {
+    c.push("人物造型鎖定規則互相衝突");
+  }
+
+  if (rules.indexOf("不重新設計") !== -1 &&
+      (d.hair || d.outfit || d.accessories)) {
+    c.push("完整造型鎖定與新造型欄位可能衝突");
+  }
+
+  if (state.type === "social" || state.type === "business") {
+
+    if (Array.from(String(d.headline || "")).length > 20) {
+      c.push("標題超過20字");
+    }
+
+    if (d.tags) {
+      var tags = String(d.tags).match(/#[^\s#]+/g) || [];
+
+      if (tags.length !== 5 ||
+          tags.indexOf("#AI腦動大開創作交流社") === -1) {
+        c.push("標籤數量或固定標籤不符");
+      }
+    }
+  }
+
+  [
+    ["hair", "髮型"],
+    ["outfit", "服裝"],
+    ["accessories", "飾品"]
+  ].forEach(function (field) {
+
+    var value = String(d[field[0]] || "").trim().toLowerCase();
+
+    if (value && state.history.some(function (r) {
+      return String(r.draft[field[0]] || "")
+        .trim().toLowerCase() === value;
+    })) {
+      c.push("歷史造型設定重複：" + field[1]);
+    }
+  });
+
+  el("report").textContent =
+    "第一輪：" + (a.join("；") || "未發現可偵測問題") +
+    "\n\n第二輪：" + (b.join("；") || "未發現可偵測問題") +
+    "\n\n第三輪：" + (c.join("；") || "未發現可偵測問題") +
+    "\n\n以上為程式欄位檢查，仍須由AI執行實際語意及製作品質檢查。";
+
+  el("report").scrollIntoView();
+}
+
+function snapshot(name) {
+  return {
+    name: name,
+    type: state.type,
+    draft: JSON.parse(JSON.stringify(draft())),
+    prompt: build(),
+    date: new Date().toISOString()
+  };
+}
+
+function makeButton(text, action) {
+  var button = document.createElement("button");
+  button.textContent = text;
+  button.className = "gray";
+  button.onclick = action;
+  return button;
+}
+
+function renderRecords() {
+
+  ["history", "templates"].forEach(function (group) {
+
+    var root = el(group);
+    root.innerHTML = "";
+
+    if (!state[group].length) {
+      root.textContent = "目前沒有紀錄";
+      return;
+    }
+
+    state[group].forEach(function (record, index) {
+
+      var row = document.createElement("div");
+      row.className = "record";
+
+      var title = document.createElement("p");
+      title.textContent = record.name + "｜" + names[record.type];
+      row.appendChild(title);
+
+      row.appendChild(makeButton("套用", function () {
+        state.type = record.type;
+        state.drafts[record.type] =
+          JSON.parse(JSON.stringify(record.draft));
+        save();
+        render();
+        generate();
+        window.scrollTo(0, 0);
+      }));
+
+      row.appendChild(makeButton("刪除", function () {
+        if (confirm("確定刪除此紀錄？")) {
+          state[group].splice(index, 1);
+          save();
+          renderRecords();
+        }
+      }));
+
+      root.appendChild(row);
+    });
+  });
+}
+
+el("type").onchange = function () {
+  state.type = el("type").value;
+  save();
+  render();
+};
+
+el("model").onclick = function () {
+  addRule(MODEL, "使用 @Image1 作為唯一人物參考");
+};
+
+el("pet").onclick = function () {
+  addRule(PET);
+};
+
+el("lock").onclick = function () {
+  addRule(LOCK, "使用我的專屬模特");
+};
+
+el("generate").onclick = generate;
+
+el("check").onclick = check;
+
+el("reset").onclick = function () {
+  if (confirm("確定清空目前草稿？歷史紀錄及模板會保留。")) {
+    delete state.drafts[state.type];
+    save();
+    render();
+  }
+};
+
+el("copy").onclick = function () {
+
+  var text = el("output").value || generate();
+
+  function fallback() {
+    el("output").focus();
+    el("output").select();
+    el("output").setSelectionRange(0, text.length);
+
+    try {
+      if (document.execCommand("copy")) {
+        alert("完整指令已複製");
+        return;
+      }
+    } catch (error) {}
+
+    alert("請複製已選取的文字");
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      alert("完整指令已複製");
+    }).catch(fallback);
+  } else {
+    fallback();
+  }
+};
+
+el("save").onclick = function () {
+
+  var record = snapshot(draft().subject || "未命名");
+
+  if (!state.history.some(function (r) {
+    return r.prompt === record.prompt;
+  })) {
+    state.history.unshift(record);
+  }
+
+  save();
+  renderRecords();
+};
+
+el("saveTemplate").onclick = function () {
+
+  var name = el("templateName").value.trim();
+
+  if (!name) {
+    alert("請輸入模板名稱");
+    return;
+  }
+
+  state.templates.unshift(snapshot(name));
+  el("templateName").value = "";
+  save();
+  renderRecords();
+};
+
+el("backup").onclick = function () {
+
+  var blob = new Blob(
+    [JSON.stringify(state, null, 2)],
+    {type: "application/json"}
+  );
+
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+
+  link.href = url;
+  link.download = "AI-Creative-Toolkit-Backup.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+  }, 1000);
+};
+
+el("restore").onchange = function () {
+
+  var file = el("restore").files[0];
+  if (!file) return;
+
+  var reader = new FileReader();
+
+  reader.onload = function () {
+    try {
+      var data = JSON.parse(reader.result);
+
+      if (!valid(data)) {
+        throw new Error("Invalid backup");
+      }
+
+      if (confirm("確定使用備份取代目前資料？")) {
+        state = data;
+        save();
+        render();
+      }
+
+    } catch (error) {
+      alert("無法讀取有效備份");
+    }
+
+    el("restore").value = "";
+  };
+
+  reader.onerror = function () {
+    alert("備份檔案讀取失敗");
+    el("restore").value = "";
+  };
+
+  reader.readAsText(file);
+};
+
+try {
+  load();
+  render();
+  save();
+} catch (error) {
+  el("status").textContent =
+    "系統初始化失敗：" + error.message;
+}
 
 })();
 </script>
+
 </body>
+</html>

@@ -1,6 +1,17 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>AI 智慧創作工具箱 v1.5.1 功能整合版</title><style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:auto;max-width:900px;padding:16px;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}h1{color:#58a6ff;font-size:27px}h2{font-size:20px}section{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;margin:16px 0}label{display:block;margin-top:12px}input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #484f58;border-radius:8px;background:#0d1117;color:#fff;font-size:16px}textarea{min-height:72px}button,a.link{display:inline-block;background:#238636;color:white;border:0;border-radius:8px;padding:11px 14px;margin:5px 4px 5px 0;font-size:15px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.blue{background:#1f6feb!important}.gray{background:#30363d!important}.red{background:#b62324!important}.purple{background:#8957e5!important}a,summary{color:#58a6ff}small{color:#aab5c1}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#output{min-height:280px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.photo{border:1px solid #484f58;padding:10px;border-radius:9px;overflow-wrap:anywhere}.photo img{width:100%;height:140px;object-fit:contain}.notice{border-left:3px solid #58a6ff;padding:10px;background:#0d1117}.record{border-bottom:1px solid #30363d;padding:10px 0}input[type=checkbox]{width:auto;margin-right:8px}nav a{display:inline-block;margin:5px 12px 5px 0}[hidden]{display:none!important}.field{margin:12px 0}.field small{display:block}.advanced{border-top:1px solid #30363d;padding-top:8px}summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #58a6ff}</style><style>.reference151{margin:8px 0}.referenceGrid151{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.referenceCard151{display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid #666;border-radius:9px}.referenceCard151 img{width:100%;aspect-ratio:4/5;object-fit:contain;cursor:zoom-in}.referenceCard151.chosen151{outline:2px solid #22c55e}dialog{max-width:92vw;max-height:92vh;background:#171717;color:white;border:1px solid #777}dialog img{display:block;max-width:80vw;max-height:75vh;object-fit:contain}</style></head><body>
-<header><h1>AI 智慧創作工具箱</h1><p>v1.5.1 功能整合版</p><p>不懂 AI、不會寫指令，也能開始創作。</p><p id="status" role="status"></p><nav><a href="#backupSection">資料備份</a> <a href="#studio">開始創作</a><a href="#library">參考圖庫</a><a href="#profile">個人設定</a><a href="#result">製作指令</a><a href="#records">創作紀錄</a></nav></header>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>AI 智慧創作工具箱 v1.5.2 功能整合版</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:auto;max-width:900px;padding:16px;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}h1{color:#58a6ff;font-size:27px}h2{font-size:20px}section{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;margin:16px 0}label{display:block;margin-top:12px}input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #484f58;border-radius:8px;background:#0d1117;color:#fff;font-size:16px}textarea{min-height:72px}button,a.link{display:inline-block;background:#238636;color:white;border:0;border-radius:8px;padding:11px 14px;margin:5px 4px 5px 0;font-size:15px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.blue{background:#1f6feb!important}.gray{background:#30363d!important}.red{background:#b62324!important}.purple{background:#8957e5!important}a,summary{color:#58a6ff}small{color:#aab5c1}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#output{min-height:280px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.photo{border:1px solid #484f58;padding:10px;border-radius:9px;overflow-wrap:anywhere}.photo img{width:100%;height:140px;object-fit:contain}.notice{border-left:3px solid #58a6ff;padding:10px;background:#0d1117}.record{border-bottom:1px solid #30363d;padding:10px 0}input[type=checkbox]{width:auto;margin-right:8px}nav a{display:inline-block;margin:5px 12px 5px 0}[hidden]{display:none!important}.field{margin:12px 0}.field small{display:block}.advanced{border-top:1px solid #30363d;padding-top:8px}summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #58a6ff}</style><style>.reference151{margin:8px 0}.referenceGrid151{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.referenceCard151{display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid #666;border-radius:9px}.referenceCard151 img{width:100%;aspect-ratio:4/5;object-fit:contain;cursor:zoom-in}.referenceCard151.chosen151{outline:2px solid #22c55e}dialog{max-width:92vw;max-height:92vh;background:#171717;color:white;border:1px solid #777}dialog img{display:block;max-width:80vw;max-height:75vh;object-fit:contain}
+.optionPreview152{margin:10px 0;padding:10px;border:1px solid #2ea043;border-radius:10px;background:#0d1117}
+.optionPreview152 h4{margin:0 0 8px;color:#3fb950;font-size:16px}
+.optionPreviewGrid152{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.optionPreviewGrid152 img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#000;border-radius:8px;cursor:zoom-in}
+.lightbox152{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);overflow:auto;padding:12px;box-sizing:border-box}
+.lightboxBar152{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;background:rgba(0,0,0,.78);padding:8px 4px}
+.lightbox152 img{display:block;margin:8px auto;max-width:100%;max-height:calc(100dvh - 130px);object-fit:contain;cursor:zoom-in}
+.lightbox152.zoomed img{width:260%;max-width:none;max-height:none;cursor:zoom-out}
+.lightbox152 small{display:block;text-align:center;color:#c9d1d9}
+#photographyGuide150 .photo img{cursor:zoom-in}
+</style></head><body>
+<header><h1>AI 智慧創作工具箱</h1><p>v1.5.2 功能整合版</p><p>不懂 AI、不會寫指令，也能開始創作。</p><p id="status" role="status"></p><nav><a href="#backupSection">資料備份</a> <a href="#studio">開始創作</a><a href="#library">參考圖庫</a><a href="#profile">個人設定</a><a href="#result">製作指令</a><a href="#records">創作紀錄</a></nav></header>
 <section id="studio"><h2>01｜五大創作中心</h2><p class="notice">選主題、挑選喜歡的效果、生成指令。空白的選填項目可交由外部 AI 設計。此工具免費提供規則式指令，不直接製作成品。</p><label>創作中心<select id="type"></select></label><label>操作模式<select id="mode"><option value="basic">新手快速模式</option><option value="advanced">進階完整模式</option></select></label><div id="fields"></div><div id="visualTools"><h3>專業攝影風格組合</h3><select id="package"></select><button id="applyPackage" class="purple">套用風格組合</button><button id="rememberStyle" class="gray">記住目前攝影風格</button><button id="reuseStyle" class="blue">沿用已記住風格</button><h3>角色與參考照片</h3><button id="applyPerson" class="purple">套用專屬人物</button><button id="applyPet" class="purple">套用專屬寵物</button><button id="applyLock" class="purple">完整造型鎖定</button><div id="referenceList"></div><a href="https://github.com/anhao/ai-pose-gallery-zh" target="_blank" rel="noopener noreferrer">外部姿勢圖庫</a></div><p><button id="generate">生成指令並檢查三階段</button><button id="check" class="blue">重新檢查</button><button id="reset" class="red">清空目前草稿</button></p></section>
 <section id="result"><h2>02｜完整創作指令</h2><p id="resultStatus" role="status"></p><textarea id="output" readonly aria-label="完整指令"></textarea><button id="copy">複製完整指令</button><button id="saveHistory" class="blue">儲存創作紀錄</button><pre id="report"></pre><small>本機檢查不能代替 AI 語意審查、照片比對或成品驗證。</small></section>
 <section><h2>03｜成品問題修正</h2><p>勾選實際成品的問題，生成修正指令，並在原 AI 平台附上成品與原始參考素材。</p><div id="issues"></div><label>其他問題或希望保留的細節<textarea id="repairExtra"></textarea></label><button id="repair">生成修正指令</button><textarea id="repairOutput" readonly aria-label="修正指令"></textarea><button id="copyRepair" class="blue">複製修正指令</button></section>
@@ -8,10 +19,10 @@
 <section id="profile"><h2>05｜個人專屬設定</h2><div id="profileFields"></div><button id="saveProfile">儲存個人設定</button></section>
 <section id="library"><h2>06｜個人參考圖庫</h2><p class="notice">照片只存於目前瀏覽器，請勿加入未獲授權的照片。支援常見圖片格式；大型照片會嘗試壓縮，儲存上限10MB。</p><label>名稱<input id="photoName"></label><label>照片用途<select id="photoCategory"></select></label><label>照片<input type="file" id="photoFile" accept="image/*"></label><button id="addPhoto" class="purple">加入圖庫</button><p id="photoStatus" role="status"></p><div id="photoGrid" class="grid"></div></section>
 <section id="records"><h2>07｜自訂模板</h2><input id="templateName" placeholder="模板名稱"><button id="saveTemplate" class="purple">儲存模板</button><div id="templates"></div><h2>08｜歷史紀錄</h2><div id="history"></div></section>
-<section id="backupSection"><h2>09｜資料備份</h2><button id="backup" class="gray">匯出設定及照片</button><label>還原備份<input id="restore" type="file" accept=".json,application/json"></label><p id="backupStatus"></p><small>備份可能包含私人資料，勿公開分享。</small></section><footer>v1.5.1 功能整合版｜<a href="https://github.com/maymay1110-cmyk/ai-creative-toolkit">開源專案與問題回報</a></footer>
+<section id="backupSection"><h2>09｜資料備份</h2><button id="backup" class="gray">匯出設定及照片</button><label>還原備份<input id="restore" type="file" accept=".json,application/json"></label><p id="backupStatus"></p><small>備份可能包含私人資料，勿公開分享。</small></section><footer>v1.5.2 功能整合版｜<a href="https://github.com/maymay1110-cmyk/ai-creative-toolkit">開源專案與問題回報</a></footer>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), KEY='aiCreativeToolkit_public_v144', DBNAME='aiCreativeToolkit_public_photos', VERSION='1.5.1', MAX=10*1024*1024, AUTO='交由 AI 依主題設計';
+const $=id=>document.getElementById(id), KEY='aiCreativeToolkit_public_v144', DBNAME='aiCreativeToolkit_public_photos', VERSION='1.5.2', MAX=10*1024*1024, AUTO='交由 AI 依主題設計';
 const names={image:'AI 圖片製作',video:'AI 影片製作',music:'AI 音樂創作',social:'社群內容創作',business:'商業廣告設計'};
 const defaults={personName:'',personRules:'',petName:'',petRules:'',preferences:'',defaultRatio:'9:16',language:'繁體中文',fixedTag:''};
 const profileLabels={personName:'專屬人物名稱',personRules:'人物外貌與身材規範',petName:'專屬寵物名稱',petRules:'寵物外貌規範',preferences:'個人創作偏好',defaultRatio:'預設比例',language:'文案語言',fixedTag:'固定社群標籤'};
@@ -183,7 +194,7 @@ if(t==='social'||t==='business'){const platform=val('platform');if(t==='social')
 if(extra.length)out+='\n\n本機規則式創作建議（明確設定優先；非AI語意分析）\n'+extra.join('\n');return out;};
 
 
-// v1.5.1: retain existing storage keys and photo IDs.
+// v1.5.2: retain existing storage keys and photo IDs.
 const styles147={image:['國際精品時尚攝影','電影級寫實風格','自然紀實攝影','日系清新風格','韓系時尚風格','復古電影風格','3D動畫風格','水彩插畫','油畫藝術','動漫插畫','低多邊形遊戲風','黑白紀實','建築空間攝影','微距自然攝影','超現實藝術','現代極簡設計','高級商業廣告'],video:['電影級寫實風格','自然紀實攝影','國際精品時尚攝影','街頭紀實','復古電影風格','3D動畫風格','旅行紀錄片','商品廣告','動態插畫','喜劇短片','音樂錄影帶'],music:['感人抒情','洗腦流行','電影史詩','空靈電子','復古律動','輕鬆療癒','熱血舞曲','敘事民謠'],social:['幽默有趣','溫暖真誠','專業可信','感性敘事','生活紀實','知識分享','吸睛反差','現代極簡設計'],business:['高級商業廣告','專業可信','國際精品時尚攝影','現代極簡設計','溫暖真誠','商品展示','品牌故事','促銷海報','自然紀實攝影']};
 field('subStyle','輔助創作風格',[],true,'選填，主風格優先。');
 const fields147=fields;fields=function(t){const a=fields147(t);a.splice(a.indexOf('style')+1,0,'subStyle');if(['social','business'].includes(t)&&val('contentType')==='短影片')a.push(...video);return [...new Set(a)];};
@@ -198,7 +209,7 @@ $('addPhoto').onclick=async()=>{if(busy)return;const file=$('photoFile').files[0
 const home147=node('details');home147.append(node('summary','加入手機主畫面'),node('p','iPhone：使用 Safari 開啟正式網址，點分享 → 加入主畫面。Android：使用 Chrome 選單 → 加入主畫面。'));document.querySelector('header').append(home147);
 
 
-// v1.5.1: additive fields; retain legacy presets and storage.
+// v1.5.2: additive fields; retain legacy presets and storage.
 const catalog148={composition:'三分法構圖|引導線構圖|前景框景構圖|極簡留白構圖|中央對稱構圖|前中後景層次構圖',texture:'手機原相機直出|專業精品攝影|電影級寫實|自然生活紀實|復古底片質感|高級商業廣告質感',hair:'自然長直髮|大波浪捲髮|法式慵懶捲|韓式水波紋|復古波浪捲|羊毛捲|空氣感微捲|側分長髮|高馬尾|低馬尾|側馬尾|雙馬尾|氣泡馬尾|慵懶蓬鬆馬尾|高丸子頭|低丸子頭|法式盤髮|優雅低髮髻|慵懶盤髮|雙丸子頭|法式編髮|魚骨辮|側邊編髮|雙麻花辮|瀑布編髮|皇冠編髮|半扎公主頭|半扎丸子頭|蝴蝶結半扎髮|法式半扎髮|俐落短髮|法式鮑伯頭|韓式短髮|鎖骨髮|精靈短髮|外翹短髮|濕髮造型|油頭後梳|復古手推波紋|時尚凌亂髮型|韓式中分|法式短碎髮|俐落油頭|自然微捲|日系層次',hairColor:'自然黑|深棕|巧克力棕|奶茶棕|冷霧棕|栗子棕|亞麻灰|玫瑰棕|酒紅|蜜糖金|鉑金|霧灰|漸層染|挑染',bangs:'無瀏海|空氣瀏海|法式瀏海|八字瀏海|漫畫瀏海|齊瀏海|側分瀏海|眉上瀏海',earrings:'珍珠耳環|鑽石耳釘|銀色幾何耳環|金色圓環|長鏈耳環|水晶耳環|蝴蝶耳環|流蘇耳環|花朵耳環|愛心耳環|復古耳環|極簡耳釘',necklace:'珍珠項鍊|銀色細鍊|金色細鍊|鑽石吊墜|愛心吊墜|鎖骨鍊|雙層項鍊|頸鍊|十字架項鍊|寶石項鍊|蝴蝶項鍊|復古項鍊',bracelet:'金色手環|銀色手鍊|珍珠手鍊|水晶手鍊|鑽石手鍊|皮革手環|細鍊手環|多層手鍊',ring:'極簡銀戒|金色戒指|鑽石戒指|珍珠戒指|寶石戒指|幾何戒指|多層戒指|復古戒指',hairAccessory:'珍珠髮夾|蝴蝶結|絲帶|髮箍|水晶髮飾|金屬髮夾|花朵髮飾|絲巾髮帶',otherAccessory:'太陽眼鏡|時尚眼鏡|精品腕錶|絲巾|貝雷帽|棒球帽|寬沿帽|時尚腰帶'};
 const labels148={composition:'攝影構圖',texture:'攝影質感',hair:'髮型設計',hairColor:'髮色',bangs:'瀏海',earrings:'耳環',necklace:'項鍊',bracelet:'手鍊及手環',ring:'戒指',hairAccessory:'髮飾',otherAccessory:'其他時尚配件'};
 const acc148=['earrings','necklace','bracelet','ring','hairAccessory','otherAccessory'], human148=['bodyShape','hair','hairColor','bangs','outfit','accessories',...acc148,'pose','skin'];
@@ -212,7 +223,7 @@ function recommend148(){if(busy)return;const d=draft(),old=clone(d),kind=val('su
 const rf148=renderFields;renderFields=function(){rf148();if(!visualType())return;const root=$('fields'),bar=node('div');bar.append(button('一鍵智慧推薦整套設定',recommend148,'green'),button('撤銷智慧推薦',()=>{const d=draft();for(const [k,v] of Object.entries(undo148.get(d)||{}))if(val(k)===v)delete d[k];undo148.delete(d);recommended148.delete(d);invalidate();save();render();},'gray'));root.prepend(bar);for(const k of Object.keys(catalog148)){const sel=$('preset_'+k);if(!sel)continue;const search=node('input');search.type='search';search.placeholder='搜尋'+F[k].label;sel.before(search);search.oninput=()=>options(sel,[AUTO,...F[k].choices.filter(x=>x.includes(search.value))],'選擇預設或自行輸入');}const summary=node('details');summary.append(node('summary','創作條件總覽'));const refresh=()=>{while(summary.children.length>1)summary.lastChild.remove();for(const k of fields(state.type))if(val(k))summary.append(node('p',F[k].label+'：'+val(k)+(recommended148.get(draft())?.[k]===val(k)?'（智慧推薦）':'')));};refresh();summary.addEventListener('toggle',refresh);root.append(summary);};
 const va148=validate;validate=function(){const v=va148();if(visualType()){const lock=parts();for(const [k,l] of [['hair','髮型'],['bangs','髮型'],['hairColor','髮色'],...acc148.map(k=>[k,'飾品'])])if(lock.includes(l)&&explicit(k)&&!val(k).startsWith('保留參考'))v.c.push('鎖定'+l+'與'+F[k].label+'設定衝突。');if(val('accessories')==='不配戴飾品'&&acc148.some(k=>explicit(k)&&val(k)!=='不配戴'))v.c.push('不配戴飾品與個別飾品設定衝突。');if(val('composition')==='極簡留白構圖'&&/極近特寫|臉部特寫/.test(val('framing')))v.notes.push('極簡留白與特寫搭配需留意畫面空間。');if(nonhuman148()&&human148.some(k=>explicit(k)))v.notes.push('非人物主體：請確認人物造型是否仍適用。');if(explicit('hair')&&state.history.some(h=>h.draft?.hair===val('hair')))v.notes.push('歷史紀錄曾使用此髮型，可依需求保留或變更。');}v.ok=!(v.a.length+v.b.length+v.c.length);return v;};
 
-// v1.5.1｜完整攝影選項建置；參考圖可分批補齊，不影響功能使用。
+// v1.5.2｜完整攝影選項建置；參考圖可分批補齊，不影響功能使用。
 const photography150={
  composition:['三分法構圖','中心構圖','對角線構圖','框景構圖','留白構圖','對稱構圖','引導線構圖','前中後景層次構圖'],
  lens:['手機原相機視角','24mm 超廣角','35mm 廣角環境人像','50mm 標準鏡頭','85mm 人像鏡頭','105mm 中長焦人像','135mm 長焦壓縮感','微距鏡頭'],
@@ -267,6 +278,92 @@ const reference151={"composition": {"三分法構圖": [32], "中心構圖": [13
 F.style.choices=[...new Set([...F.style.choices,...Object.keys(reference151.style)])];
 const renderBefore151=renderFields;
 renderFields=function(){renderBefore151();if(!visualType())return;for(const [k,items] of Object.entries(reference151)){const e=$('field_'+k),sel=$('preset_'+k);if(!e)continue;const panel=node('details');panel.className='reference151';panel.append(node('summary','查看'+F[k].label+'參考圖片'));const grid=node('div');grid.className='referenceGrid151';panel.append(grid);e.after(panel);let built=false;function draw(){if(built)return;built=true;for(const [name,ids] of Object.entries(items)){for(const id of ids){const card=node('div');card.className='referenceCard151';const img=node('img');img.src=images151[id];img.alt=name;img.loading='lazy';img.onclick=()=>{const overlay=node('dialog');const large=node('img');large.src=img.src;large.alt=name;overlay.append(large,button('關閉',()=>overlay.close(),'gray'));document.body.append(overlay);overlay.addEventListener('close',()=>overlay.remove());overlay.showModal();};card.append(img,node('strong',name),button('套用此設定',()=>{e.value=name;update(k,name);if(sel)sel.value='';highlight();},'green'));card.dataset.choice=name;grid.append(card);}}highlight();}function highlight(){for(const card of grid.children)card.classList.toggle('chosen151',card.dataset.choice===e.value);}panel.addEventListener('toggle',()=>{if(panel.open)draw();});e.addEventListener('input',highlight);if(sel)sel.addEventListener('change',highlight);if(k==='lens')panel.append(node('small','焦段為視覺效果示意，非原始拍攝 EXIF 資料。'));}};
+
+
+// v1.5.2｜點選選項立即顯示展示圖；綜合圖鑑與參考圖都可點開放大。
+function openLightbox152(title,src){
+  document.querySelector('.lightbox152')?.remove();
+  const overlay=node('div');overlay.className='lightbox152';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label',title||'放大圖片');
+  const bar=node('div');bar.className='lightboxBar152';
+  const heading=node('strong',title||'放大觀看');
+  const closeBtn=button('關閉',()=>close(),'gray');
+  bar.append(heading,closeBtn);
+  const img=node('img');img.src=src;img.alt=title||'放大圖片';
+  const hint=node('small','點圖片可放大／縮小；放大後可滑動觀看細節');
+  overlay.append(bar,img,hint);
+  const oldOverflow=document.body.style.overflow;
+  function close(){overlay.remove();document.body.style.overflow=oldOverflow;document.removeEventListener('keydown',onKey);}
+  function onKey(ev){if(ev.key==='Escape')close();}
+  img.addEventListener('click',()=>overlay.classList.toggle('zoomed'));
+  overlay.addEventListener('click',ev=>{if(ev.target===overlay)close();});
+  document.addEventListener('keydown',onKey);
+  document.body.style.overflow='hidden';
+  document.body.append(overlay);
+}
+guide150.querySelectorAll('img').forEach(img=>{
+  img.title='點圖片放大觀看';
+  img.after(node('small','點圖片可放大觀看'));
+  img.addEventListener('click',()=>openLightbox152(img.alt,img.src));
+});
+const previewMap152={...reference151,
+  camera:{'85mm 淺景深肖像':[28],'35mm 環境人像':[34],'極近特寫':[11],'廣角環境構圖':[34]},
+  framing:{'全身':[1,10,15,19,20],'腰部以上':[28],'半身近景':[9],'臉部特寫':[17]},
+  style:{...reference151.style,'國際精品時尚攝影':[30],'復古電影風格':[12],'高級商業廣告':[21]}
+};
+const renderBefore152=renderFields;
+renderFields=function(){
+  renderBefore152();
+  if(!visualType())return;
+  for(const [k,items] of Object.entries(previewMap152)){
+    const e=$('field_'+k),sel=$('preset_'+k);
+    if(!e)continue;
+    const panel=e.nextElementSibling?.classList.contains('reference151')?e.nextElementSibling:null;
+    const preview=node('div');preview.className='optionPreview152';preview.hidden=true;
+    e.after(preview);
+    function showPreview(name){
+      name=(name||'').trim();
+      preview.replaceChildren();
+      if(!name||name===AUTO){preview.hidden=true;return;}
+      preview.hidden=false;
+      preview.append(node('h4','選了「'+name+'」，拍出來大概像這樣：'));
+      const ids=items[name];
+      if(ids&&ids.length){
+        const grid=node('div');grid.className='optionPreviewGrid152';
+        for(const id of ids){
+          const img=node('img');img.src=images151[id];img.alt=name+'展示圖';img.loading='lazy';img.title='點圖片放大觀看';
+          img.addEventListener('click',()=>openLightbox152(name,img.src));
+          grid.append(img);
+        }
+        preview.append(grid,node('small','點展示圖可放大觀看'));
+      }else{
+        preview.append(node('p','這個選項目前還沒有專屬展示圖，可以先看下方參考圖鑑；選項本身可以正常使用。'));
+      }
+    }
+    if(sel){
+      const prevChange=sel.onchange;
+      sel.onchange=ev=>{
+        const chosen=sel.value;
+        if(prevChange)prevChange.call(sel,ev);
+        showPreview(chosen);
+      };
+    }
+    e.addEventListener('input',()=>{
+      const name=e.value.trim();
+      if(items[name]||F[k].choices.includes(name))showPreview(name);
+      else preview.hidden=true;
+    });
+    if(panel){
+      panel.addEventListener('click',ev=>{
+        const img=ev.target.closest('.referenceCard151 img');
+        if(img){ev.preventDefault();ev.stopPropagation();openLightbox152(img.alt,img.src);return;}
+        const card=ev.target.closest('.referenceCard151');
+        if(card&&!ev.target.closest('button'))card.querySelector('button')?.click();
+        setTimeout(()=>showPreview(e.value),0);
+      },true);
+    }
+    if(e.value.trim()&&(items[e.value.trim()]||F[k].choices.includes(e.value.trim())))showPreview(e.value);
+  }
+};
 
 async function init(){load();state.profile={...defaults,...state.profile};for(const [k,v] of Object.entries(names))$('type').add(new Option(v,k));options($('package'),Object.keys(packages),'選擇攝影風格組合');options($('photoCategory'),categories);renderProfile();render();try{db=await openDB();ready=true;await refreshPhotos();$('photoStatus').textContent='本機照片資料庫已就緒';}catch(e){ready=false;$('photoStatus').textContent='照片資料庫無法使用：'+e.message;}}init().catch(e=>{$('status').textContent='初始化失敗：'+e.message;});
 })();</script></body></html>
